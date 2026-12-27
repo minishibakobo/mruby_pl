@@ -849,7 +849,7 @@ module Ppism
         [:anon_hash, list_items(close_subscript("}")), l]
       when "$", "@", "%", "$#"
         advance
-        inner = deref_target(l)
+        inner = deref_target
         if inner[0] == :ident_name
           return [{ "$" => :sv, "@" => :av, "%" => :hv, "$#" => :arylen }[t[1]], inner[1], l]
         end
@@ -866,7 +866,7 @@ module Ppism
           name = advance[1]
           return [:call, name, accept_op("(") ? call_args_until_paren : [], l]
         end
-        target = deref_target(l)
+        target = deref_target
         [:call_ref, target, accept_op("(") ? call_args_until_paren : [], l]
       else
         error("unexpected #{describe(t)}")
@@ -874,7 +874,7 @@ module Ppism
     end
 
     # After a deref sigil: $name, ${ expr } or ${name}.
-    def deref_target(l)
+    def deref_target
       if peek[0] == :scalar
         t = advance
         return [:sv, t[1], t[2]]

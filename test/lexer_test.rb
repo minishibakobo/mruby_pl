@@ -61,6 +61,6 @@ class LexerTest < Minitest::Test
 
   def test_line_numbers_are_tracked
     toks = Ppism::Lexer.new("1;\n2;").tokens
-    assert_equal [1, 1, 2, 2, 2], toks.map { |t| t[2] }
+    assert_equal([1, 1, 2, 2, 2], toks.map { |t| t[2] })
   end
 end

@@ -53,8 +53,8 @@ class LexerMoreTest < Minitest::Test
   end
 
   def test_new_operators
-    assert_equal %w[// //= &= |= ^= <<= >>= << >> & | ^ ~ x= ... ->],
-                 lex("$a // $a //= $a &= $a |= $a ^= $a <<= $a >>= $a << $a >> $a & $a | $a ^ ~$a x= $a ... ->").reject { |t| t[0] == :scalar }.map { |t| t[1] }
+    assert_equal(%w[// //= &= |= ^= <<= >>= << >> & | ^ ~ x= ... ->],
+                 lex("$a // $a //= $a &= $a |= $a ^= $a <<= $a >>= $a << $a >> $a & $a | $a ^ ~$a x= $a ... ->").reject { |t| t[0] == :scalar }.map { |t| t[1] })
   end
 
   def test_special_variables

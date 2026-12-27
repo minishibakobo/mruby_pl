@@ -46,7 +46,7 @@ when "dump"
   sources[:perl].each_with_index do |(src, parser), i|
     out = begin
       Ppism.to_ruby(src, parser: parser)
-    rescue StandardError => e
+    rescue StandardError, NotImplementedError => e
       "ERROR #{e.class}: #{e.message}"
     end
     File.binwrite(File.join(dir, format("perl_%05d.rb", i)), out)

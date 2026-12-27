@@ -5,6 +5,7 @@ require_relative "r2p/helper"
 # Ppism::Runtime calls, which the converter turns back into Perl.
 class R2PRoundTripTest < Minitest::Test
   include R2PAssertions
+  parallelize_me!
 
   # Fixtures that do not come back yet, with the reason.
   SKIP = {}.freeze

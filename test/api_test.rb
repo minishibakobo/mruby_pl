@@ -5,12 +5,12 @@ class ApiTest < Minitest::Test
     assert_equal [:descent, :racc, :lrama], Ppism::STRATEGIES
   end
 
-  def test_available_strategies_always_include_descent
-    assert_includes Ppism.available_parsers, :descent
+  # Lrama's parser is C, which only mruby-ppism has.
+  def test_cruby_has_the_strategies_written_in_ruby
+    assert_equal [:descent, :racc], Ppism.available_parsers
   end
 
   def test_unavailable_strategy_raises_not_implemented
-    skip "racc is available" if Ppism.available_parsers.include?(:racc)
-    assert_raises(NotImplementedError) { Ppism.parse("1;", parser: :racc) }
+    assert_raises(NotImplementedError) { Ppism.parse("1;", parser: :lrama) }
   end
 end

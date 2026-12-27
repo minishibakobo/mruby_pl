@@ -229,7 +229,7 @@ module Ppism
     end
 
     # The Ruby lines for a block, to be embedded in an expression.
-    def capture(depth)
+    def capture
       saved_out = @out
       saved_line = @line
       @out = ""
@@ -241,7 +241,7 @@ module Ppism
     end
 
     def block_body(block, depth)
-      capture(depth) { emit_block(block, depth) }
+      capture { emit_block(block, depth) }
     end
 
     # ---- statements ------------------------------------------------------
@@ -1338,7 +1338,7 @@ module Ppism
       return "[]" if stmts.empty?
       init = stmts[0...-1]
       last = stmts[-1]
-      pre = init.empty? ? "" : capture(1) { emit_stmts(init, 1) } + "\n"
+      pre = init.empty? ? "" : capture { emit_stmts(init, 1) } + "\n"
       pre + "  " + list(last)
     end
 
@@ -1346,7 +1346,7 @@ module Ppism
       fn => [:block_fn, [:block, stmts, _], _]
       return "false" if stmts.empty?
       init = stmts[0...-1]
-      pre = init.empty? ? "" : capture(1) { emit_stmts(init, 1) } + "\n"
+      pre = init.empty? ? "" : capture { emit_stmts(init, 1) } + "\n"
       pre + "  " + cond(stmts[-1])
     end
 
@@ -1513,7 +1513,6 @@ module Ppism
       when "eof" then "#{R}.bool_val(#{R}.eof?(#{a.empty? ? "\"STDIN\"" : expr(a[0])}))"
       when "readline" then "#{R}.readline(#{expr(a[0])})"
       when "binmode", "local", "lock" then "1"
-      when "sprintf" then "#{R}.sprintf(#{args(a)})"
       else "#{Names.sub_name(name)}(#{args(a)})"
       end
     end

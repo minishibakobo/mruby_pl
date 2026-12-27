@@ -36,9 +36,8 @@ call.slice                                  # => "puts 1 + 2"
 - 位置は整数1つ（開始 << 32 | 長さ）で持ち、`Location` は読むときに作る。そのため `MRB_INT64` が要る。
 - 64bit を超える整数リテラルは `RangeError` にする（PicoRuby に Bignum が無いため）。
 
-フィールドの名前は prism の版で変わることがある。CRuby 4.0 に付いている prism 1.8 と、mruby-compiler の prism 2.1 では、
-たとえば `WhileNode` の `closing_loc` が `end_keyword_loc` に、`SymbolNode` の `value_loc` が `content_loc` になった。
-両方で動かすコードは、版で違う名前を `respond_to?` で読み分ける。
+フィールドの名前は prism の版で違うことがある（`WhileNode` の `closing_loc` と `end_keyword_loc`、`SymbolNode` の `value_loc` と `content_loc` など）。
+CRuby と mruby の両方で動かすコードは、版で違う名前を `respond_to?` で読み分ける。
 
 ## 組み込み方
 
@@ -46,10 +45,3 @@ call.slice                                  # => "puts 1 + 2"
 conf.gem core: "mruby-compiler"
 conf.gem gemdir: "/path/to/mruby_pl/mruby-prism-ast"
 ```
-
-## 大きさ
-
-host の mruby で測った値:
-
-- 木: ノード1つにつきオブジェクト約1.5個（ノード自身と、リストの配列、文字列）。40KB の Ruby のソースで、ノードは 7,310 個、オブジェクトは 10,687 個。
-- コード: C が約26KB、生成した Ruby の irep が約120KB。

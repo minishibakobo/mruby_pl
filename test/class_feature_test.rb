@@ -1,7 +1,7 @@
 require_relative "test_helper"
 
 # Perl 5.38's class / field / method / ADJUST, run end to end. The host's
-# perl (5.34) has no class, so the expected output is written out here.
+# The perl of a machine may be older than class, so the expected output is written out here.
 class ClassFeatureTest < Minitest::Test
   def test_adjust_runs_after_fields_are_set
     src = 'use v5.38; class P { field $x :param = 1; method get { $x } ADJUST { $x *= 10 } } print P->new(x => 4)->get, "\n";'

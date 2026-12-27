@@ -1,4 +1,4 @@
-/* A Bison parser, made by Lrama 0.8.0.  */
+/* A Bison parser, made by Lrama 0.8.1.  */
 
 /* Bison implementation for Yacc-like parsers in C
 
@@ -64,7 +64,6 @@
 #define YYPULL 1
 
 
-/* First part of user prologue.  */
 #line 18 "mruby-ppism/src/perl_lrama.y"
 
 #include <stdarg.h>
@@ -78,7 +77,7 @@
  * another yacc parser linked into the same PicoRuby image. */
 #define yyparse ppism_lrama_yyparse
 
-#line 82 "mruby-ppism/src/perl_lrama.c"
+#line 81 "mruby-ppism/src/perl_lrama.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -254,7 +253,7 @@ union YYSTYPE
 
   mrb_value node;
 
-#line 258 "mruby-ppism/src/perl_lrama.c"
+#line 257 "mruby-ppism/src/perl_lrama.c"
 
 };
 typedef union YYSTYPE YYSTYPE;
@@ -283,6 +282,7 @@ struct YYLTYPE
 int yyparse (ppism_lrama_state *p);
 
 
+#line 35 "mruby-ppism/src/perl_lrama.y"
 
 static int yylex(YYSTYPE *lval, YYLTYPE *lloc, ppism_lrama_state *p);
 static void yyerror(YYLTYPE *lloc, ppism_lrama_state *p, const char *msg);
@@ -314,6 +314,8 @@ static mrb_value var_node(ppism_lrama_state *p, mrb_value tok, int line);
 static mrb_bool str_is(mrb_value v, const char *s);
 static mrb_value attr_names(ppism_lrama_state *p, mrb_value attrs);
 static mrb_value class_node(ppism_lrama_state *p, mrb_value name, mrb_value attrs, mrb_value stmts, int block_line, int line);
+
+#line 319 "mruby-ppism/src/perl_lrama.c"
 
 
 /* Symbol kind.  */
@@ -639,6 +641,21 @@ typedef int yy_state_fast_t;
 # else
 #  define YY_ATTRIBUTE_UNUSED
 # endif
+#endif
+
+/* Tell the compiler that EXPR is rarely true, so that the code for it is
+   kept out of the hot path.  */
+#ifndef YY_UNLIKELY
+# if defined __GNUC__ || defined __clang__
+#  define YY_UNLIKELY(Expr) __builtin_expect (!!(Expr), 0)
+# elif defined __has_builtin
+#  if __has_builtin (__builtin_expect)
+#   define YY_UNLIKELY(Expr) __builtin_expect (!!(Expr), 0)
+#  endif
+# endif
+#endif
+#ifndef YY_UNLIKELY
+# define YY_UNLIKELY(Expr) (Expr)
 #endif
 
 /* Suppress unused-variable warnings by "using" E.  */
@@ -1074,24 +1091,6 @@ static const yytype_uint8 yydefact[] =
      176,     0,   115,   147,     0,     0,     0,   142,   153,   225,
        0,    71,    74,     0,    80,     0,    57,    58,   177,   148,
      144,   143,    69,     0,    44,    59,     0,     0,    47,    60
-};
-
-/* YYPGOTO[NTERM-NUM].  */
-static const yytype_int16 yypgoto[] =
-{
-    -338,  -338,   -74,    34,   -24,   299,  -338,  -338,  -338,   300,
-     249,  -338,   -28,   183,    97,  -249,  -337,  -110,  -338,    13,
-      10,  -338,    99,   191,   -44,  -338,     0,  -338,   458,   325,
-     327,    18,   -88,  -338
-};
-
-/* YYDEFGOTO[NTERM-NUM].  */
-static const yytype_int16 yydefgoto[] =
-{
-       0,     1,     2,     3,    79,    80,    81,    82,    83,    84,
-     267,   129,   118,   338,   392,   250,   251,   132,   257,    85,
-      86,    87,    88,    89,    90,    91,    95,    92,   166,   108,
-     113,   356,   263,   266
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
@@ -2097,6 +2096,7 @@ static const yytype_uint8 yystos[] =
      134,   136,   141,   153,   141,   141,   135,    71,   141,   141
 };
 
+#if YYDEBUG
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_uint8 yyr1[] =
 {
@@ -2126,6 +2126,7 @@ static const yytype_uint8 yyr1[] =
      165,   166,   166,   166,   167,   168,   168,   168,   169,   169,
      169,   170,   170,   170
 };
+#endif
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr2[] =
@@ -2155,6 +2156,225 @@ static const yytype_int8 yyr2[] =
        3,     4,     4,     5,     5,     6,     4,     5,     1,     3,
        3,     1,     1,     3,     1,     1,     1,     1,     0,     2,
        3,     0,     2,     3
+};
+
+/* The state to go to after a reduction is looked up by the rule, not by
+   its left-hand side symbol, which would need to be looked up first.
+   YYRBASE and YYRGOTO are what Bison calls YYPGOTO and YYDEFGOTO, repeated
+   for each rule of a symbol.  */
+
+/* YYRBASE[RULE-NUM] -- Index in YYTABLE of the portion for the gotos on
+   the left-hand side symbol of rule RULE-NUM.  */
+static const yytype_int16 yyrbase[] =
+{
+       0,  -338,  -338,   -74,   -74,    34,    34,    34,    34,    34,
+      34,   -24,   299,   299,   299,  -338,  -338,  -338,  -338,  -338,
+    -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,
+    -338,  -338,  -338,  -338,  -338,  -338,  -338,   300,   300,   300,
+     300,   300,   300,   300,   300,   300,   300,   300,   300,   300,
+     300,   300,   300,   300,   300,   300,   300,   300,   300,   300,
+     300,   300,   249,   249,  -338,  -338,  -338,   -28,   183,   183,
+      97,    97,  -249,  -249,  -337,  -337,  -110,  -110,  -338,  -338,
+    -338,    13,    13,    13,    13,    13,    10,    10,    10,    10,
+    -338,  -338,    99,    99,    99,    99,    99,    99,    99,    99,
+      99,    99,    99,    99,    99,    99,    99,    99,    99,    99,
+      99,    99,    99,    99,    99,    99,    99,    99,    99,    99,
+      99,    99,    99,    99,    99,    99,    99,    99,    99,    99,
+      99,    99,   191,   191,   191,   191,   191,   191,   191,   -44,
+     -44,   -44,   -44,   -44,   -44,   -44,   -44,   -44,   -44,  -338,
+    -338,  -338,  -338,  -338,  -338,  -338,  -338,     0,     0,     0,
+    -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,
+    -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,
+    -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,
+    -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,
+    -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,
+    -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,
+    -338,  -338,  -338,  -338,  -338,  -338,  -338,  -338,   458,   458,
+     458,   325,   325,   325,   327,    18,    18,    18,   -88,   -88,
+     -88,  -338,  -338,  -338
+};
+
+/* YYRGOTO[RULE-NUM] -- Default goto on the left-hand side symbol of rule
+   RULE-NUM, taken when YYTABLE does not specify something else.  */
+static const yytype_int16 yyrgoto[] =
+{
+       0,     0,     1,     2,     2,     3,     3,     3,     3,     3,
+       3,    79,    80,    80,    80,    81,    81,    81,    81,    81,
+      81,    82,    82,    82,    82,    82,    82,    83,    83,    83,
+      83,    83,    83,    83,    83,    83,    83,    84,    84,    84,
+      84,    84,    84,    84,    84,    84,    84,    84,    84,    84,
+      84,    84,    84,    84,    84,    84,    84,    84,    84,    84,
+      84,    84,   267,   267,   129,   129,   129,   118,   338,   338,
+     392,   392,   250,   250,   251,   251,   132,   132,   257,   257,
+     257,    85,    85,    85,    85,    85,    86,    86,    86,    86,
+      87,    87,    88,    88,    88,    88,    88,    88,    88,    88,
+      88,    88,    88,    88,    88,    88,    88,    88,    88,    88,
+      88,    88,    88,    88,    88,    88,    88,    88,    88,    88,
+      88,    88,    88,    88,    88,    88,    88,    88,    88,    88,
+      88,    88,    89,    89,    89,    89,    89,    89,    89,    90,
+      90,    90,    90,    90,    90,    90,    90,    90,    90,    91,
+      91,    91,    91,    91,    91,    91,    91,    95,    95,    95,
+      92,    92,    92,    92,    92,    92,    92,    92,    92,    92,
+      92,    92,    92,    92,    92,    92,    92,    92,    92,    92,
+      92,    92,    92,    92,    92,    92,    92,    92,    92,    92,
+      92,    92,    92,    92,    92,    92,    92,    92,    92,    92,
+      92,    92,    92,    92,    92,    92,    92,    92,    92,    92,
+      92,    92,    92,    92,    92,    92,    92,    92,    92,    92,
+      92,    92,    92,    92,    92,    92,    92,    92,   166,   166,
+     166,   108,   108,   108,   113,   356,   356,   356,   263,   263,
+     263,   266,   266,   266
+};
+
+/* YYDLEN[STATE-NUM] -- YYR2 of the default reduction rule of state
+   STATE-NUM.  A default reduction reads this, YYDBASE and YYDGOTO along
+   with YYDEFACT, so that it does not wait for the rule number to know
+   what to pop and where to go.  */
+static const yytype_int8 yydlen[] =
+{
+       0,     0,     1,     1,     2,     1,     1,     1,     1,     1,
+       1,     1,     1,     0,     1,     0,     0,     1,     1,     1,
+       0,     0,     1,     0,     1,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     1,     1,     1,     1,     0,
+       0,     0,     0,     0,     1,     2,     2,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     1,     0,     1,
+       1,     1,     1,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     2,     0,     1,
+       2,     1,     1,     1,     2,     1,     1,     1,     1,     1,
+       1,     1,     1,     0,     0,     2,     0,     2,     0,     0,
+       0,     2,     2,     0,     1,     1,     0,     2,     2,     0,
+       2,     1,     2,     2,     0,     2,     2,     0,     0,     0,
+       0,     0,     0,     0,     0,     1,     1,     1,     0,     0,
+       0,     0,     0,     2,     2,     2,     2,     2,     2,     2,
+       0,     2,     1,     1,     1,     0,     2,     0,     2,     0,
+       2,     0,     2,     2,     2,     0,     0,     0,     2,     2,
+       2,     2,     2,     2,     1,     0,     2,     2,     2,     2,
+       2,     2,     0,     2,     2,     0,     2,     2,     2,     2,
+       2,     2,     0,     2,     0,     0,     3,     0,     0,     0,
+       0,     0,     0,     0,     0,     2,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,     2,     0,     0,     2,     2,     0,     0,     2,     0,
+       0,     0,     0,     0,     0,     0,     3,     0,     3,     3,
+       0,     3,     3,     0,     0,     3,     3,     3,     0,     3,
+       0,     0,     0,     0,     0,     0,     3,     0,     3,     0,
+       0,     0,     1,     0,     0,     3,     0,     0,     3,     0,
+       0,     0,     3,     0,     0,     0,     0,     0,     3,     0,
+       0,     0,     0,     3,     0,     0,     3,     3,     0,     3,
+       3,     3,     3,     3,     3,     3,     3,     3,     3,     3,
+       3,     3,     3,     3,     3,     3,     3,     3,     3,     3,
+       3,     3,     3,     3,     3,     3,     3,     3,     3,     0,
+       3,     3,     0,     3,     0,     0,     3,     0,     3,     0,
+       3,     4,     4,     4,     4,     4,     3,     4,     4,     0,
+       4,     4,     0,     4,     0,     4,     0,     3,     0,     0,
+       4,     4,     2,     0,     4,     0,     0,     0,     0,     4,
+       2,     3,     4,     4,     0,     4,     2,     4,     4,     4,
+       2,     4,     2,     0,     4,     0,     4,     3,     3,     0,
+       4,     0,     4,     0,     0,     0,     0,     0,     0,     0,
+       4,     0,     0,     4,     4,     5,     5,     5,     0,     5,
+       0,     0,     5,     5,     3,     0,     1,     5,     0,     5,
+       0,     0,     3,     3,     0,     1,     5,     5,     5,     5,
+       5,     0,     5,     5,     0,     0,     0,     5,     5,     6,
+       0,     2,     0,     0,     4,     0,     6,     6,     6,     6,
+       6,     6,     4,     0,     7,     7,     0,     0,     9,     9
+};
+
+/* YYDBASE[STATE-NUM] -- YYRBASE of the default reduction rule of state
+   STATE-NUM.  */
+static const yytype_int16 yydbase[] =
+{
+      34,     0,  -338,   -74,  -338,  -338,  -338,  -338,  -338,  -338,
+    -338,  -338,  -338,     0,  -338,     0,     0,  -338,  -338,  -338,
+       0,     0,  -338,     0,    99,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,  -110,  -338,  -338,  -338,  -338,     0,
+       0,     0,     0,     0,  -338,    34,    34,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,  -338,     0,  -338,
+    -338,  -338,  -338,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,    34,    34,   300,
+     -74,   299,   299,  -338,    34,  -338,    13,    10,    10,    99,
+     191,   -44,   -44,     0,     0,  -338,     0,  -338,     0,     0,
+       0,    99,    99,     0,   325,   325,     0,    99,    99,     0,
+      99,   327,    99,    99,     0,   191,   191,     0,     0,     0,
+       0,     0,     0,     0,     0,  -338,  -338,  -338,  -337,     0,
+    -110,  -338,     0,  -338,  -338,  -338,  -338,  -338,  -338,  -338,
+       0,  -338,    18,    18,    18,   -88,  -338,   -88,  -338,   -88,
+    -338,  -338,   191,    13,   300,   249,   249,  -110,   300,    99,
+    -338,  -338,  -338,    99,   458,     0,  -338,  -338,  -338,  -338,
+    -338,  -338,     0,    99,  -338,     0,    99,    99,    99,    99,
+    -338,  -338,     0,  -338,     0,     0,    34,     0,     0,     0,
+       0,     0,     0,     0,     0,    10,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,    10,     0,     0,   191,   191,     0,     0,  -338,     0,
+       0,     0,     0,     0,     0,     0,  -338,     0,   299,   300,
+       0,    99,  -338,     0,     0,    99,    99,    99,     0,  -338,
+       0,     0,     0,   183,   183,     0,   300,     0,   300,     0,
+       0,     0,  -337,   -88,     0,   300,     0,     0,  -338,     0,
+       0,     0,   300,     0,     0,     0,     0,     0,  -338,     0,
+       0,     0,     0,  -338,     0,     0,    99,  -338,     0,  -338,
+    -338,  -338,   -24,  -338,  -338,  -338,  -338,  -338,    13,    13,
+      13,  -338,    99,    99,    99,    99,    99,    99,    99,    99,
+      99,    99,    99,    99,    99,    99,    99,    99,  -338,     0,
+      99,   -44,     0,   -44,     0,     0,  -338,     0,     0,     0,
+       0,  -338,  -338,  -338,  -338,  -338,   325,  -338,  -338,     0,
+      99,  -338,     0,  -338,     0,  -338,     0,   -28,    97,    97,
+     300,   300,  -249,     0,   300,  -337,     0,     0,     0,   300,
+    -338,  -110,  -338,  -338,     0,  -338,   -88,  -338,  -338,   191,
+    -338,   300,   249,    34,   300,     0,   300,   458,   458,     0,
+    -338,     0,  -338,     0,     0,     0,     0,     0,     0,     0,
+     -44,     0,     0,  -338,     0,  -338,  -338,  -338,     0,  -338,
+       0,     0,   300,   300,  -249,     0,  -337,   300,     0,   300,
+       0,     0,   -88,  -338,     0,   -74,  -338,  -338,  -338,  -338,
+    -338,     0,    99,   -44,     0,     0,     0,   -44,  -338,  -338,
+       0,    97,  -337,     0,  -338,     0,   300,   300,  -338,   -44,
+     -44,   -44,   183,     0,   300,   300,     0,     0,   300,   300
+};
+
+/* YYDGOTO[STATE-NUM] -- YYRGOTO of the default reduction rule of state
+   STATE-NUM.  */
+static const yytype_int16 yydgoto[] =
+{
+       3,     0,     1,     2,     0,    92,    92,    92,    92,    92,
+      92,    92,    92,     0,    92,     0,     0,    92,    92,    92,
+       0,     0,    92,     0,    88,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,   132,    83,    83,    83,    83,     0,
+       0,     0,     0,     0,    81,     3,     3,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,    92,     0,    92,
+      92,    92,    92,     0,     0,     0,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     3,     3,    84,
+       2,    80,    80,    82,     3,    83,    85,    86,    86,    88,
+      89,    90,    90,     0,     0,    91,     0,    92,     0,     0,
+       0,    88,    88,     0,   108,   108,     0,    88,    88,     0,
+      88,   113,    88,    88,     0,    89,    89,     0,     0,     0,
+       0,     0,     0,     0,     0,   129,   129,   129,   251,     0,
+     132,   257,     0,    83,    83,    83,    83,    92,    83,    92,
+       0,    81,   356,   356,   356,   263,    92,   263,    92,   263,
+      92,   266,    89,    85,    84,   267,   267,   132,    84,    88,
+      92,    92,    92,    88,   166,     0,    92,    92,    92,    92,
+      92,    92,     0,    88,    92,     0,    88,    88,    88,    88,
+      92,    92,     0,    92,     0,     0,     3,     0,     0,     0,
+       0,     0,     0,     0,     0,    86,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
+       0,    86,     0,     0,    89,    89,     0,     0,    91,     0,
+       0,     0,     0,     0,     0,     0,    92,     0,    80,    84,
+       0,    88,    92,     0,     0,    88,    88,    88,     0,    92,
+       0,     0,     0,   338,   338,     0,    84,     0,    84,     0,
+       0,     0,   251,   263,     0,    84,     0,     0,    92,     0,
+       0,     0,    84,     0,     0,     0,     0,     0,    81,     0,
+       0,     0,     0,    91,     0,     0,    88,    92,     0,    92,
+      92,    92,    79,    82,    82,    82,    82,    82,    85,    85,
+      85,    87,    88,    88,    88,    88,    88,    88,    88,    88,
+      88,    88,    88,    88,    88,    88,    88,    88,    87,     0,
+      88,    90,     0,    90,     0,     0,    91,     0,    95,     0,
+      95,    91,    92,    92,    92,    92,   108,    92,    92,     0,
+      88,    92,     0,    92,     0,    92,     0,   118,   392,   392,
+      84,    84,   250,     0,    84,   251,     0,     0,     0,    84,
+     257,   132,    81,    81,     0,    92,   263,    92,    92,    89,
+     266,    84,   267,     3,    84,     0,    84,   166,   166,     0,
+      92,     0,    92,     0,     0,     0,     0,     0,     0,     0,
+      90,     0,     0,    91,    95,    92,    92,    92,     0,    92,
+       0,     0,    84,    84,   250,     0,   251,    84,     0,    84,
+       0,     0,   263,   266,     0,     2,    81,    91,    92,    92,
+      92,     0,    88,    90,     0,     0,     0,    90,    91,    92,
+       0,   392,   251,     0,   257,     0,    84,    84,    92,    90,
+      90,    90,   338,     0,    84,    84,     0,     0,    84,    84
 };
 
 
@@ -2229,7 +2449,7 @@ enum { YYENOMEM = -2 };
 
 # define YYDPRINTF(Args)                        \
 do {                                            \
-  if (yydebug)                                  \
+  if (YY_UNLIKELY (yydebug))                    \
     YYFPRINTF Args;                             \
 } while (0)
 
@@ -2276,7 +2496,7 @@ yy_location_print_ (FILE *yyo, YYLTYPE const * const yylocp)
   return res;
 }
 
-#   define YYLOCATION_PRINT  yy_location_print_
+#   define YYLOCATION_PRINT(File, Loc, p)  yy_location_print_ (File, Loc)
 
     /* Temporary convenience wrapper in case some people defined the
        undocumented and private YY_LOCATION_PRINT macros.  */
@@ -2295,7 +2515,7 @@ yy_location_print_ (FILE *yyo, YYLTYPE const * const yylocp)
 
 # define YY_SYMBOL_PRINT(Title, Kind, Value, Location, p) \
 do {                                                                      \
-  if (yydebug)                                                            \
+  if (YY_UNLIKELY (yydebug))                                              \
     {                                                                     \
       YYFPRINTF (stderr, "%s ", Title);                                   \
       yy_symbol_print (stderr,                                            \
@@ -2365,7 +2585,7 @@ yy_stack_print (yy_state_t *yybottom, yy_state_t *yytop, ppism_lrama_state *p)
 
 # define YY_STACK_PRINT(Bottom, Top, p)     \
 do {                                                            \
-  if (yydebug)                                                  \
+  if (YY_UNLIKELY (yydebug))                                    \
     yy_stack_print ((Bottom), (Top), p);    \
 } while (0)
 
@@ -2397,7 +2617,7 @@ yy_reduce_print (yy_state_t *yyssp, YYSTYPE *yyvsp, YYLTYPE *yylsp,
 
 # define YY_REDUCE_PRINT(Rule, p) \
 do {                                    \
-  if (yydebug)                          \
+  if (YY_UNLIKELY (yydebug))            \
     yy_reduce_print (yyssp, yyvsp, yylsp, Rule, p); \
 } while (0)
 
@@ -2803,6 +3023,10 @@ YYLTYPE yylloc = yyloc_default;
 
   /* The locations where the error started and ended.  */
   YYLTYPE yyerror_range[3];
+#ifdef YY_BEFORE_SHIFT
+  int yyis_recovery_token = 0;
+  YY_USE (yyis_recovery_token);
+#endif
 
   /* Buffer for error messages, and its allocated size.  */
   char yymsgbuf[128];
@@ -2814,6 +3038,9 @@ YYLTYPE yylloc = yyloc_default;
   /* The number of symbols on the RHS of the reduced rule.
      Keep to zero when no symbol should be popped.  */
   int yylen = 0;
+  /* YYRBASE and YYRGOTO of the reduced rule.  */
+  int yygotobase = 0;
+  int yygotodefault = 0;
 
   YYDPRINTF ((stderr, "Starting parse\n"));
 
@@ -2821,7 +3048,7 @@ YYLTYPE yylloc = yyloc_default;
 
 
 
-#line 2825 "mruby-ppism/src/perl_lrama.c"
+#line 3052 "mruby-ppism/src/perl_lrama.c"
 
   yylsp[0] = yylloc;
   goto yysetstate;
@@ -2940,6 +3167,9 @@ yybackup:
   if (yychar == YYEMPTY)
     {
       YYDPRINTF ((stderr, "Reading a token\n"));
+#ifdef YY_BEFORE_SHIFT
+      yyis_recovery_token = 0;
+#endif
       yychar = yylex (&yylval, &yylloc, p);
     }
 
@@ -2977,6 +3207,9 @@ yybackup:
       if (yytable_value_is_error (yyn))
         goto yyerrlab;
       yyn = -yyn;
+      yylen = yyr2[yyn];
+      yygotobase = yyrbase[yyn];
+      yygotodefault = yyrgoto[yyn];
       goto yyreduce;
     }
 
@@ -2992,6 +3225,10 @@ yybackup:
   *++yyvsp = yylval;
   YY_IGNORE_MAYBE_UNINITIALIZED_END
   *++yylsp = yylloc;
+  /* Let parser-specific bookkeeping distinguish recovery tokens. */
+#ifdef YY_BEFORE_SHIFT
+  YY_BEFORE_SHIFT (p, yyis_recovery_token);
+#endif
 
 
   /* Discard the shifted token.  */
@@ -3006,16 +3243,18 @@ yydefault:
   yyn = yydefact[yystate];
   if (yyn == 0)
     goto yyerrlab;
+  yylen = yydlen[yystate];
+  yygotobase = yydbase[yystate];
+  yygotodefault = yydgoto[yystate];
   goto yyreduce;
 
 
-/*-----------------------------.
-| yyreduce -- do a reduction.  |
-`-----------------------------*/
+/*------------------------------------------------------------------.
+| yyreduce -- do a reduction by rule YYN.  YYLEN is the number of   |
+| symbols on its right-hand side, YYGOTOBASE and YYGOTODEFAULT are  |
+| YYRBASE and YYRGOTO of the rule.                                  |
+`------------------------------------------------------------------*/
 yyreduce:
-  /* yyn is the number of a rule to reduce with.  */
-  yylen = yyr2[yyn];
-
   /* If YYLEN is nonzero, implement the default value of the action:
      '$$ = $1'.
 
@@ -3036,73 +3275,73 @@ yyreduce:
   case 2: /* program: body  */
 #line 158 "mruby-ppism/src/perl_lrama.y"
          { p->result = nd(p, 1, "block", 1, (yyvsp[0].node)); }
-#line 3040 "mruby-ppism/src/perl_lrama.c"
+#line 3279 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 4: /* body: stmts lsimple  */
 #line 164 "mruby-ppism/src/perl_lrama.y"
                   { (yyval.node) = push(p, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 3046 "mruby-ppism/src/perl_lrama.c"
+#line 3285 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 5: /* stmts: %empty  */
 #line 168 "mruby-ppism/src/perl_lrama.y"
            { (yyval.node) = ary(p); }
-#line 3052 "mruby-ppism/src/perl_lrama.c"
+#line 3291 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 7: /* stmts: stmts compound  */
 #line 170 "mruby-ppism/src/perl_lrama.y"
                    { (yyval.node) = mrb_nil_p((yyvsp[0].node)) ? (yyvsp[-1].node) : push(p, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 3058 "mruby-ppism/src/perl_lrama.c"
+#line 3297 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 8: /* stmts: stmts lsimple ';'  */
 #line 171 "mruby-ppism/src/perl_lrama.y"
                       { (yyval.node) = push(p, (yyvsp[-2].node), (yyvsp[-1].node)); }
-#line 3064 "mruby-ppism/src/perl_lrama.c"
+#line 3303 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 9: /* stmts: stmts USE_PARENT  */
 #line 172 "mruby-ppism/src/perl_lrama.y"
                      { (yyval.node) = push(p, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 3070 "mruby-ppism/src/perl_lrama.c"
+#line 3309 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 10: /* stmts: stmts PRAGMA  */
 #line 173 "mruby-ppism/src/perl_lrama.y"
                  { (yyval.node) = push(p, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 3076 "mruby-ppism/src/perl_lrama.c"
+#line 3315 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 11: /* block: '{' body '}'  */
 #line 177 "mruby-ppism/src/perl_lrama.y"
                  { (yyval.node) = nd(p, (yylsp[-2]).first_line, "block", 1, (yyvsp[-1].node)); }
-#line 3082 "mruby-ppism/src/perl_lrama.c"
+#line 3321 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 14: /* lsimple: LABEL ':' lsimple  */
 #line 184 "mruby-ppism/src/perl_lrama.y"
                       { (yyval.node) = nd(p, (yylsp[-2]).first_line, "label", 2, (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 3088 "mruby-ppism/src/perl_lrama.c"
+#line 3327 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 15: /* nomod: PACKAGE PKG_NAME  */
 #line 189 "mruby-ppism/src/perl_lrama.y"
                      { (yyval.node) = nd(p, (yylsp[-1]).first_line, "package", 1, (yyvsp[0].node)); }
-#line 3094 "mruby-ppism/src/perl_lrama.c"
+#line 3333 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 16: /* nomod: YADA  */
 #line 190 "mruby-ppism/src/perl_lrama.y"
          { (yyval.node) = nd(p, (yylsp[0]).first_line, "yada", 0); }
-#line 3100 "mruby-ppism/src/perl_lrama.c"
+#line 3339 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 17: /* nomod: FIELD myvar class_attrs  */
 #line 191 "mruby-ppism/src/perl_lrama.y"
                             { (yyval.node) = nd(p, (yylsp[-2]).first_line, "field", 3, (yyvsp[-1].node), attr_names(p, (yyvsp[0].node)), mrb_nil_value()); }
-#line 3106 "mruby-ppism/src/perl_lrama.c"
+#line 3345 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 18: /* nomod: FIELD myvar class_attrs ASSIGN expr  */
@@ -3110,13 +3349,13 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-4]).first_line, "field", 3, (yyvsp[-3].node), attr_names(p, (yyvsp[-2].node)), (yyvsp[0].node));
       }
-#line 3114 "mruby-ppism/src/perl_lrama.c"
+#line 3353 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 19: /* nomod: DO_STMT block DOWHILE lowexpr  */
 #line 196 "mruby-ppism/src/perl_lrama.y"
                                   { (yyval.node) = nd(p, (yylsp[-3]).first_line, "do_while", 2, (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 3120 "mruby-ppism/src/perl_lrama.c"
+#line 3359 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 20: /* nomod: DO_STMT block DOUNTIL lowexpr  */
@@ -3124,91 +3363,91 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-3]).first_line, "do_while", 2, (yyvsp[-2].node), nd(p, (yylsp[-3]).first_line, "not", 1, (yyvsp[0].node)));
       }
-#line 3128 "mruby-ppism/src/perl_lrama.c"
+#line 3367 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 22: /* simple: simple IF lowexpr  */
 #line 205 "mruby-ppism/src/perl_lrama.y"
                       { (yyval.node) = modifier(p, "if", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 3134 "mruby-ppism/src/perl_lrama.c"
+#line 3373 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 23: /* simple: simple UNLESS lowexpr  */
 #line 206 "mruby-ppism/src/perl_lrama.y"
                           { (yyval.node) = modifier(p, "unless", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 3140 "mruby-ppism/src/perl_lrama.c"
+#line 3379 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 24: /* simple: simple WHILE lowexpr  */
 #line 207 "mruby-ppism/src/perl_lrama.y"
                          { (yyval.node) = modifier(p, "while", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 3146 "mruby-ppism/src/perl_lrama.c"
+#line 3385 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 25: /* simple: simple UNTIL lowexpr  */
 #line 208 "mruby-ppism/src/perl_lrama.y"
                          { (yyval.node) = modifier(p, "until", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 3152 "mruby-ppism/src/perl_lrama.c"
+#line 3391 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 26: /* simple: simple FOR lowexpr  */
 #line 209 "mruby-ppism/src/perl_lrama.y"
                        { (yyval.node) = modifier(p, "for", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 3158 "mruby-ppism/src/perl_lrama.c"
+#line 3397 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 28: /* base: RETURN  */
 #line 214 "mruby-ppism/src/perl_lrama.y"
            { (yyval.node) = nd(p, (yylsp[0]).first_line, "return", 1, mrb_nil_value()); }
-#line 3164 "mruby-ppism/src/perl_lrama.c"
+#line 3403 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 29: /* base: RETURN lowexpr  */
 #line 215 "mruby-ppism/src/perl_lrama.y"
                    { (yyval.node) = nd(p, (yylsp[-1]).first_line, "return", 1, (yyvsp[0].node)); }
-#line 3170 "mruby-ppism/src/perl_lrama.c"
+#line 3409 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 30: /* base: LAST  */
 #line 216 "mruby-ppism/src/perl_lrama.y"
          { (yyval.node) = nd(p, (yylsp[0]).first_line, "last", 0); }
-#line 3176 "mruby-ppism/src/perl_lrama.c"
+#line 3415 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 31: /* base: LAST LOOPLABEL  */
 #line 217 "mruby-ppism/src/perl_lrama.y"
                    { (yyval.node) = nd(p, (yylsp[-1]).first_line, "last", 1, (yyvsp[0].node)); }
-#line 3182 "mruby-ppism/src/perl_lrama.c"
+#line 3421 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 32: /* base: NEXT  */
 #line 218 "mruby-ppism/src/perl_lrama.y"
          { (yyval.node) = nd(p, (yylsp[0]).first_line, "next", 0); }
-#line 3188 "mruby-ppism/src/perl_lrama.c"
+#line 3427 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 33: /* base: NEXT LOOPLABEL  */
 #line 219 "mruby-ppism/src/perl_lrama.y"
                    { (yyval.node) = nd(p, (yylsp[-1]).first_line, "next", 1, (yyvsp[0].node)); }
-#line 3194 "mruby-ppism/src/perl_lrama.c"
+#line 3433 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 34: /* base: REDO  */
 #line 220 "mruby-ppism/src/perl_lrama.y"
          { (yyval.node) = nd(p, (yylsp[0]).first_line, "redo", 0); }
-#line 3200 "mruby-ppism/src/perl_lrama.c"
+#line 3439 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 35: /* base: REDO LOOPLABEL  */
 #line 221 "mruby-ppism/src/perl_lrama.y"
                    { (yyval.node) = nd(p, (yylsp[-1]).first_line, "redo", 1, (yyvsp[0].node)); }
-#line 3206 "mruby-ppism/src/perl_lrama.c"
+#line 3445 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 36: /* base: DO_STMT block  */
 #line 223 "mruby-ppism/src/perl_lrama.y"
                   { (yyval.node) = nd(p, (yylsp[-1]).first_line, "do_block", 1, (yyvsp[0].node)); }
-#line 3212 "mruby-ppism/src/perl_lrama.c"
+#line 3451 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 37: /* compound: IF cond block elsifs else_opt  */
@@ -3218,7 +3457,7 @@ yyreduce:
         mrb_ary_concat(p->mrb, clauses, (yyvsp[-1].node));
         (yyval.node) = nd(p, (yylsp[-4]).first_line, "if", 2, clauses, (yyvsp[0].node));
       }
-#line 3222 "mruby-ppism/src/perl_lrama.c"
+#line 3461 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 38: /* compound: UNLESS cond block elsifs else_opt  */
@@ -3229,13 +3468,13 @@ yyreduce:
         mrb_ary_concat(p->mrb, clauses, (yyvsp[-1].node));
         (yyval.node) = nd(p, (yylsp[-4]).first_line, "if", 2, clauses, (yyvsp[0].node));
       }
-#line 3233 "mruby-ppism/src/perl_lrama.c"
+#line 3472 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 39: /* compound: WHILE cond block  */
 #line 240 "mruby-ppism/src/perl_lrama.y"
                      { (yyval.node) = nd(p, (yylsp[-2]).first_line, "while", 2, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 3239 "mruby-ppism/src/perl_lrama.c"
+#line 3478 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 40: /* compound: WHILE '(' ')' block  */
@@ -3243,7 +3482,7 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-3]).first_line, "while", 2, nd(p, (yylsp[-3]).first_line, "num", 1, mrb_int_value(p->mrb, 1)), (yyvsp[0].node));
       }
-#line 3247 "mruby-ppism/src/perl_lrama.c"
+#line 3486 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 41: /* compound: UNTIL cond block  */
@@ -3251,7 +3490,7 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-2]).first_line, "while", 2, nd(p, (yylsp[-2]).first_line, "not", 1, (yyvsp[-1].node)), (yyvsp[0].node));
       }
-#line 3255 "mruby-ppism/src/perl_lrama.c"
+#line 3494 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 42: /* compound: UNTIL '(' ')' block  */
@@ -3260,7 +3499,7 @@ yyreduce:
         mrb_value one_v = nd(p, (yylsp[-3]).first_line, "num", 1, mrb_int_value(p->mrb, 1));
         (yyval.node) = nd(p, (yylsp[-3]).first_line, "while", 2, nd(p, (yylsp[-3]).first_line, "not", 1, one_v), (yyvsp[0].node));
       }
-#line 3264 "mruby-ppism/src/perl_lrama.c"
+#line 3503 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 43: /* compound: FOR decl_kw myvar foreach_list block  */
@@ -3269,7 +3508,7 @@ yyreduce:
         mrb_value var = nd(p, (yylsp[-4]).first_line, str_is((yyvsp[-3].node), "our") ? "our" : "my", 1, one(p, (yyvsp[-2].node)));
         (yyval.node) = nd(p, (yylsp[-4]).first_line, "foreach", 3, var, (yyvsp[-1].node), (yyvsp[0].node));
       }
-#line 3273 "mruby-ppism/src/perl_lrama.c"
+#line 3512 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 44: /* compound: FOR decl_kw DECL_LPAREN myvars ')' foreach_list block  */
@@ -3278,7 +3517,7 @@ yyreduce:
         mrb_value var = nd(p, (yylsp[-4]).first_line, "mylist", 1, (yyvsp[-3].node));
         (yyval.node) = nd(p, (yylsp[-6]).first_line, "foreach", 3, var, (yyvsp[-1].node), (yyvsp[0].node));
       }
-#line 3282 "mruby-ppism/src/perl_lrama.c"
+#line 3521 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 45: /* compound: FOR SCALAR foreach_list block  */
@@ -3286,7 +3525,7 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-3]).first_line, "foreach", 3, nd(p, (yylsp[-2]).first_line, "sv", 1, (yyvsp[-2].node)), (yyvsp[-1].node), (yyvsp[0].node));
       }
-#line 3290 "mruby-ppism/src/perl_lrama.c"
+#line 3529 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 46: /* compound: FOR '(' lowexpr ')' block  */
@@ -3295,7 +3534,7 @@ yyreduce:
         mrb_value var = nd(p, (yylsp[-4]).first_line, "sv", 1, str(p, "_"));
         (yyval.node) = nd(p, (yylsp[-4]).first_line, "foreach", 3, var, as_list(p, (yyvsp[-2].node), (yylsp[-4]).first_line), (yyvsp[0].node));
       }
-#line 3299 "mruby-ppism/src/perl_lrama.c"
+#line 3538 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 47: /* compound: FOR '(' opt_expr ';' opt_expr ';' opt_expr ')' block  */
@@ -3303,19 +3542,19 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-8]).first_line, "cfor", 4, (yyvsp[-6].node), (yyvsp[-4].node), (yyvsp[-2].node), (yyvsp[0].node));
       }
-#line 3307 "mruby-ppism/src/perl_lrama.c"
+#line 3546 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 48: /* compound: block  */
 #line 277 "mruby-ppism/src/perl_lrama.y"
           { (yyval.node) = nd(p, (yylsp[0]).first_line, "bare_block", 1, (yyvsp[0].node)); }
-#line 3313 "mruby-ppism/src/perl_lrama.c"
+#line 3552 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 49: /* compound: SUBDEF NAME ';'  */
 #line 279 "mruby-ppism/src/perl_lrama.y"
                     { (yyval.node) = mrb_nil_value(); }
-#line 3319 "mruby-ppism/src/perl_lrama.c"
+#line 3558 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 50: /* compound: SUBDEF NAME sig_opt block  */
@@ -3323,25 +3562,25 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-3]).first_line, "sub", 2, (yyvsp[-2].node), sub_body(p, (yyvsp[-1].node), (yyvsp[0].node), (yylsp[-3]).first_line));
       }
-#line 3327 "mruby-ppism/src/perl_lrama.c"
+#line 3566 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 51: /* compound: PACKAGE PKG_NAME block  */
 #line 284 "mruby-ppism/src/perl_lrama.y"
                            { (yyval.node) = nd(p, (yylsp[-2]).first_line, "package_block", 2, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 3333 "mruby-ppism/src/perl_lrama.c"
+#line 3572 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 52: /* compound: DEFER block  */
 #line 285 "mruby-ppism/src/perl_lrama.y"
                 { (yyval.node) = nd(p, (yylsp[-1]).first_line, "defer", 1, (yyvsp[0].node)); }
-#line 3339 "mruby-ppism/src/perl_lrama.c"
+#line 3578 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 53: /* compound: ADJUST block  */
 #line 286 "mruby-ppism/src/perl_lrama.y"
                  { (yyval.node) = nd(p, (yylsp[-1]).first_line, "adjust", 1, (yyvsp[0].node)); }
-#line 3345 "mruby-ppism/src/perl_lrama.c"
+#line 3584 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 54: /* compound: METHOD_KW NAME sig_opt block  */
@@ -3349,7 +3588,7 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-3]).first_line, "method_def", 2, (yyvsp[-2].node), sub_body(p, (yyvsp[-1].node), (yyvsp[0].node), (yylsp[-3]).first_line));
       }
-#line 3353 "mruby-ppism/src/perl_lrama.c"
+#line 3592 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 55: /* compound: CLASS CLASS_NAME class_attrs block  */
@@ -3357,25 +3596,25 @@ yyreduce:
       {
         (yyval.node) = class_node(p, (yyvsp[-2].node), (yyvsp[-1].node), mrb_ary_ref(p->mrb, (yyvsp[0].node), 1), (int)mrb_integer(mrb_ary_ref(p->mrb, (yyvsp[0].node), 2)), (yylsp[-3]).first_line);
       }
-#line 3361 "mruby-ppism/src/perl_lrama.c"
+#line 3600 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 56: /* compound: CLASS CLASS_NAME class_attrs CLASS_END  */
 #line 297 "mruby-ppism/src/perl_lrama.y"
                                            { (yyval.node) = class_node(p, (yyvsp[-2].node), (yyvsp[-1].node), ary(p), (yylsp[-3]).first_line, (yylsp[-3]).first_line); }
-#line 3367 "mruby-ppism/src/perl_lrama.c"
+#line 3606 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 57: /* compound: CLASS CLASS_NAME class_attrs ';' body CLASS_END  */
 #line 298 "mruby-ppism/src/perl_lrama.y"
                                                     { (yyval.node) = class_node(p, (yyvsp[-4].node), (yyvsp[-3].node), (yyvsp[-1].node), (yylsp[-5]).first_line, (yylsp[-5]).first_line); }
-#line 3373 "mruby-ppism/src/perl_lrama.c"
+#line 3612 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 58: /* compound: CLASS CLASS_NAME class_attrs ';' stmts CLASS_END_KW  */
 #line 299 "mruby-ppism/src/perl_lrama.y"
                                                         { (yyval.node) = class_node(p, (yyvsp[-4].node), (yyvsp[-3].node), (yyvsp[-1].node), (yylsp[-5]).first_line, (yylsp[-5]).first_line); }
-#line 3379 "mruby-ppism/src/perl_lrama.c"
+#line 3618 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 59: /* compound: TRY block CATCH '(' SCALAR ')' block  */
@@ -3383,7 +3622,7 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-6]).first_line, "try", 3, (yyvsp[-5].node), nd(p, (yylsp[-2]).first_line, "sv", 1, (yyvsp[-2].node)), (yyvsp[0].node));
       }
-#line 3387 "mruby-ppism/src/perl_lrama.c"
+#line 3626 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 60: /* compound: TRY block CATCH '(' SCALAR ')' block FINALLY block  */
@@ -3391,193 +3630,193 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-8]).first_line, "try", 4, (yyvsp[-7].node), nd(p, (yylsp[-4]).first_line, "sv", 1, (yyvsp[-4].node)), (yyvsp[-2].node), (yyvsp[0].node));
       }
-#line 3395 "mruby-ppism/src/perl_lrama.c"
+#line 3634 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 61: /* compound: LABEL ':' compound  */
 #line 308 "mruby-ppism/src/perl_lrama.y"
                        { (yyval.node) = nd(p, (yylsp[-2]).first_line, "label", 2, (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 3401 "mruby-ppism/src/perl_lrama.c"
+#line 3640 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 62: /* class_attrs: %empty  */
 #line 313 "mruby-ppism/src/perl_lrama.y"
            { (yyval.node) = ary(p); }
-#line 3407 "mruby-ppism/src/perl_lrama.c"
+#line 3646 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 63: /* class_attrs: class_attrs ATTR  */
 #line 314 "mruby-ppism/src/perl_lrama.y"
                      { (yyval.node) = push(p, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 3413 "mruby-ppism/src/perl_lrama.c"
+#line 3652 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 67: /* cond: '(' lowexpr ')'  */
 #line 324 "mruby-ppism/src/perl_lrama.y"
                     { (yyval.node) = (yyvsp[-1].node); }
-#line 3419 "mruby-ppism/src/perl_lrama.c"
+#line 3658 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 68: /* elsifs: %empty  */
 #line 328 "mruby-ppism/src/perl_lrama.y"
            { (yyval.node) = ary(p); }
-#line 3425 "mruby-ppism/src/perl_lrama.c"
+#line 3664 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 69: /* elsifs: elsifs ELSIF cond block  */
 #line 329 "mruby-ppism/src/perl_lrama.y"
                             { (yyval.node) = push(p, (yyvsp[-3].node), pair(p, (yyvsp[-1].node), (yyvsp[0].node))); }
-#line 3431 "mruby-ppism/src/perl_lrama.c"
+#line 3670 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 70: /* else_opt: %empty  */
 #line 333 "mruby-ppism/src/perl_lrama.y"
            { (yyval.node) = mrb_nil_value(); }
-#line 3437 "mruby-ppism/src/perl_lrama.c"
+#line 3676 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 71: /* else_opt: ELSE block  */
 #line 334 "mruby-ppism/src/perl_lrama.y"
                { (yyval.node) = (yyvsp[0].node); }
-#line 3443 "mruby-ppism/src/perl_lrama.c"
+#line 3682 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 72: /* foreach_list: '(' ')'  */
 #line 338 "mruby-ppism/src/perl_lrama.y"
             { (yyval.node) = nd(p, (yylsp[-1]).first_line, "list", 1, ary(p)); }
-#line 3449 "mruby-ppism/src/perl_lrama.c"
+#line 3688 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 73: /* foreach_list: '(' lowexpr ')'  */
 #line 339 "mruby-ppism/src/perl_lrama.y"
                     { (yyval.node) = as_list(p, (yyvsp[-1].node), (yylsp[-2]).first_line); }
-#line 3455 "mruby-ppism/src/perl_lrama.c"
+#line 3694 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 74: /* opt_expr: %empty  */
 #line 343 "mruby-ppism/src/perl_lrama.y"
            { (yyval.node) = mrb_nil_value(); }
-#line 3461 "mruby-ppism/src/perl_lrama.c"
+#line 3700 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 76: /* sig_opt: %empty  */
 #line 350 "mruby-ppism/src/perl_lrama.y"
            { (yyval.node) = mrb_nil_value(); }
-#line 3467 "mruby-ppism/src/perl_lrama.c"
+#line 3706 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 77: /* sig_opt: SIG_LPAREN sigparams ')'  */
 #line 351 "mruby-ppism/src/perl_lrama.y"
                              { (yyval.node) = (yyvsp[-1].node); }
-#line 3473 "mruby-ppism/src/perl_lrama.c"
+#line 3712 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 78: /* sigparams: %empty  */
 #line 355 "mruby-ppism/src/perl_lrama.y"
            { (yyval.node) = ary(p); }
-#line 3479 "mruby-ppism/src/perl_lrama.c"
+#line 3718 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 79: /* sigparams: sigparams SIGVAR  */
 #line 356 "mruby-ppism/src/perl_lrama.y"
                      { (yyval.node) = push(p, (yyvsp[-1].node), pair(p, (yyvsp[0].node), mrb_nil_value())); }
-#line 3485 "mruby-ppism/src/perl_lrama.c"
+#line 3724 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 80: /* sigparams: sigparams SIGVAR SIGDEF expr  */
 #line 357 "mruby-ppism/src/perl_lrama.y"
                                  { (yyval.node) = push(p, (yyvsp[-3].node), pair(p, (yyvsp[-2].node), (yyvsp[0].node))); }
-#line 3491 "mruby-ppism/src/perl_lrama.c"
+#line 3730 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 81: /* lowexpr: lowexpr OR lowexpr  */
 #line 363 "mruby-ppism/src/perl_lrama.y"
                        { (yyval.node) = nd(p, (yylsp[0]).first_line, "or", 2, (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 3497 "mruby-ppism/src/perl_lrama.c"
+#line 3736 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 82: /* lowexpr: lowexpr XOR lowexpr  */
 #line 364 "mruby-ppism/src/perl_lrama.y"
                         { (yyval.node) = nd(p, (yylsp[0]).first_line, "binop", 3, str(p, "xor"), (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 3503 "mruby-ppism/src/perl_lrama.c"
+#line 3742 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 83: /* lowexpr: lowexpr AND lowexpr  */
 #line 365 "mruby-ppism/src/perl_lrama.y"
                         { (yyval.node) = nd(p, (yylsp[0]).first_line, "and", 2, (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 3509 "mruby-ppism/src/perl_lrama.c"
+#line 3748 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 84: /* lowexpr: NOT lowexpr  */
 #line 366 "mruby-ppism/src/perl_lrama.y"
                 { (yyval.node) = nd(p, (yylsp[-1]).first_line, "not", 1, (yyvsp[0].node)); }
-#line 3515 "mruby-ppism/src/perl_lrama.c"
+#line 3754 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 87: /* comma: expr ','  */
 #line 374 "mruby-ppism/src/perl_lrama.y"
              { (yyval.node) = nd(p, (yylsp[-1]).first_line, "list", 1, one(p, (yyvsp[-1].node))); }
-#line 3521 "mruby-ppism/src/perl_lrama.c"
+#line 3760 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 88: /* comma: items  */
 #line 375 "mruby-ppism/src/perl_lrama.y"
                        { (yyval.node) = nd(p, (yylsp[0]).first_line, "list", 1, (yyvsp[0].node)); }
-#line 3527 "mruby-ppism/src/perl_lrama.c"
+#line 3766 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 89: /* comma: items ','  */
 #line 376 "mruby-ppism/src/perl_lrama.y"
               { (yyval.node) = nd(p, (yylsp[-1]).first_line, "list", 1, (yyvsp[-1].node)); }
-#line 3533 "mruby-ppism/src/perl_lrama.c"
+#line 3772 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 90: /* items: expr ',' expr  */
 #line 380 "mruby-ppism/src/perl_lrama.y"
                   { (yyval.node) = push(p, one(p, (yyvsp[-2].node)), (yyvsp[0].node)); }
-#line 3539 "mruby-ppism/src/perl_lrama.c"
+#line 3778 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 91: /* items: items ',' expr  */
 #line 381 "mruby-ppism/src/perl_lrama.y"
                    { (yyval.node) = push(p, (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 3545 "mruby-ppism/src/perl_lrama.c"
+#line 3784 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 93: /* expr: term POW expr  */
 #line 386 "mruby-ppism/src/perl_lrama.y"
                   { (yyval.node) = nd(p, (yylsp[-2]).first_line, "binop", 3, (yyvsp[-1].node), (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 3551 "mruby-ppism/src/perl_lrama.c"
+#line 3790 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 94: /* expr: '!' expr  */
 #line 387 "mruby-ppism/src/perl_lrama.y"
                           { (yyval.node) = nd(p, (yylsp[-1]).first_line, "not", 1, (yyvsp[0].node)); }
-#line 3557 "mruby-ppism/src/perl_lrama.c"
+#line 3796 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 95: /* expr: '~' expr  */
 #line 388 "mruby-ppism/src/perl_lrama.y"
                           { (yyval.node) = nd(p, (yylsp[-1]).first_line, "unop", 2, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 3563 "mruby-ppism/src/perl_lrama.c"
+#line 3802 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 96: /* expr: '-' expr  */
 #line 389 "mruby-ppism/src/perl_lrama.y"
                           { (yyval.node) = nd(p, (yylsp[-1]).first_line, "unop", 2, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 3569 "mruby-ppism/src/perl_lrama.c"
+#line 3808 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 97: /* expr: '+' expr  */
 #line 390 "mruby-ppism/src/perl_lrama.y"
                           { (yyval.node) = (yyvsp[0].node); }
-#line 3575 "mruby-ppism/src/perl_lrama.c"
+#line 3814 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 98: /* expr: REF expr  */
 #line 391 "mruby-ppism/src/perl_lrama.y"
                           { (yyval.node) = nd(p, (yylsp[-1]).first_line, "ref", 1, (yyvsp[0].node)); }
-#line 3581 "mruby-ppism/src/perl_lrama.c"
+#line 3820 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 99: /* expr: REF REFAMP AMPNAME  */
@@ -3585,85 +3824,85 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-2]).first_line, "ref", 1, nd(p, (yylsp[-2]).first_line, "funcref", 1, (yyvsp[0].node)));
       }
-#line 3589 "mruby-ppism/src/perl_lrama.c"
+#line 3828 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 100: /* expr: expr BIND expr  */
 #line 396 "mruby-ppism/src/perl_lrama.y"
                    { (yyval.node) = nd(p, (yylsp[-1]).first_line, "bind", 3, (yyvsp[-1].node), (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 3595 "mruby-ppism/src/perl_lrama.c"
+#line 3834 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 101: /* expr: expr MULOP expr  */
 #line 397 "mruby-ppism/src/perl_lrama.y"
                     { (yyval.node) = binop(p, (yyvsp[-1].node), (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 3601 "mruby-ppism/src/perl_lrama.c"
+#line 3840 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 102: /* expr: expr '+' expr  */
 #line 398 "mruby-ppism/src/perl_lrama.y"
                   { (yyval.node) = binop(p, (yyvsp[-1].node), (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 3607 "mruby-ppism/src/perl_lrama.c"
+#line 3846 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 103: /* expr: expr '-' expr  */
 #line 399 "mruby-ppism/src/perl_lrama.y"
                   { (yyval.node) = binop(p, (yyvsp[-1].node), (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 3613 "mruby-ppism/src/perl_lrama.c"
+#line 3852 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 104: /* expr: expr CONCAT expr  */
 #line 400 "mruby-ppism/src/perl_lrama.y"
                      { (yyval.node) = binop(p, (yyvsp[-1].node), (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 3619 "mruby-ppism/src/perl_lrama.c"
+#line 3858 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 105: /* expr: expr SHIFTOP expr  */
 #line 401 "mruby-ppism/src/perl_lrama.y"
                       { (yyval.node) = binop(p, (yyvsp[-1].node), (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 3625 "mruby-ppism/src/perl_lrama.c"
+#line 3864 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 106: /* expr: expr RELOP expr  */
 #line 402 "mruby-ppism/src/perl_lrama.y"
                     { (yyval.node) = binop(p, (yyvsp[-1].node), (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 3631 "mruby-ppism/src/perl_lrama.c"
+#line 3870 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 107: /* expr: expr ISA expr  */
 #line 403 "mruby-ppism/src/perl_lrama.y"
                   { (yyval.node) = binop(p, (yyvsp[-1].node), (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 3637 "mruby-ppism/src/perl_lrama.c"
+#line 3876 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 108: /* expr: expr ISA ISACLASS  */
 #line 404 "mruby-ppism/src/perl_lrama.y"
                       { (yyval.node) = binop(p, (yyvsp[-1].node), (yyvsp[-2].node), nd(p, (yylsp[-1]).first_line, "str", 1, (yyvsp[0].node)), (yylsp[-1]).first_line); }
-#line 3643 "mruby-ppism/src/perl_lrama.c"
+#line 3882 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 109: /* expr: expr EQOP expr  */
 #line 405 "mruby-ppism/src/perl_lrama.y"
                    { (yyval.node) = binop(p, (yyvsp[-1].node), (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 3649 "mruby-ppism/src/perl_lrama.c"
+#line 3888 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 110: /* expr: expr BITAND expr  */
 #line 406 "mruby-ppism/src/perl_lrama.y"
                      { (yyval.node) = binop(p, (yyvsp[-1].node), (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 3655 "mruby-ppism/src/perl_lrama.c"
+#line 3894 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 111: /* expr: expr BITOR expr  */
 #line 407 "mruby-ppism/src/perl_lrama.y"
                     { (yyval.node) = binop(p, (yyvsp[-1].node), (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 3661 "mruby-ppism/src/perl_lrama.c"
+#line 3900 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 112: /* expr: expr ANDAND expr  */
 #line 408 "mruby-ppism/src/perl_lrama.y"
                      { (yyval.node) = nd(p, (yylsp[-1]).first_line, "and", 2, (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 3667 "mruby-ppism/src/perl_lrama.c"
+#line 3906 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 113: /* expr: expr OROR expr  */
@@ -3672,103 +3911,103 @@ yyreduce:
         if (RSTRING_PTR((yyvsp[-1].node))[0] == '^') (yyval.node) = binop(p, (yyvsp[-1].node), (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]).first_line);
         else (yyval.node) = nd(p, (yylsp[-1]).first_line, RSTRING_PTR((yyvsp[-1].node))[0] == '/' ? "or_d" : "or", 2, (yyvsp[-2].node), (yyvsp[0].node));
       }
-#line 3676 "mruby-ppism/src/perl_lrama.c"
+#line 3915 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 114: /* expr: expr DOTDOT expr  */
 #line 414 "mruby-ppism/src/perl_lrama.y"
                      { (yyval.node) = nd(p, (yylsp[-2]).first_line, "range", 2, (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 3682 "mruby-ppism/src/perl_lrama.c"
+#line 3921 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 115: /* expr: expr '?' expr ':' expr  */
 #line 415 "mruby-ppism/src/perl_lrama.y"
                            { (yyval.node) = nd(p, (yylsp[-4]).first_line, "cond", 3, (yyvsp[-4].node), (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 3688 "mruby-ppism/src/perl_lrama.c"
+#line 3927 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 116: /* expr: expr ASSIGN expr  */
 #line 416 "mruby-ppism/src/perl_lrama.y"
                      { (yyval.node) = nd(p, (yylsp[-2]).first_line, "assign", 3, (yyvsp[-1].node), (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 3694 "mruby-ppism/src/perl_lrama.c"
+#line 3933 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 117: /* expr: TNOT expr  */
 #line 421 "mruby-ppism/src/perl_lrama.y"
                            { (yyval.node) = nd(p, (yylsp[-1]).first_line, "not", 1, (yyvsp[0].node)); }
-#line 3700 "mruby-ppism/src/perl_lrama.c"
+#line 3939 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 118: /* expr: XRETURN comma  */
 #line 422 "mruby-ppism/src/perl_lrama.y"
                   { (yyval.node) = nd(p, (yylsp[-1]).first_line, "return", 1, (yyvsp[0].node)); }
-#line 3706 "mruby-ppism/src/perl_lrama.c"
+#line 3945 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 119: /* expr: LISTOP comma  */
 #line 423 "mruby-ppism/src/perl_lrama.y"
                  { (yyval.node) = nd(p, (yylsp[-1]).first_line, "call", 2, (yyvsp[-1].node), list_items(p, (yyvsp[0].node))); }
-#line 3712 "mruby-ppism/src/perl_lrama.c"
+#line 3951 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 120: /* expr: UNIOP expr  */
 #line 424 "mruby-ppism/src/perl_lrama.y"
                            { (yyval.node) = nd(p, (yylsp[-1]).first_line, "call", 2, (yyvsp[-1].node), one(p, (yyvsp[0].node))); }
-#line 3718 "mruby-ppism/src/perl_lrama.c"
+#line 3957 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 121: /* expr: PRINT comma  */
 #line 425 "mruby-ppism/src/perl_lrama.y"
                 { (yyval.node) = print_call(p, (yyvsp[-1].node), mrb_nil_value(), list_items(p, (yyvsp[0].node)), (yylsp[-1]).first_line); }
-#line 3724 "mruby-ppism/src/perl_lrama.c"
+#line 3963 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 122: /* expr: PRINT fh  */
 #line 426 "mruby-ppism/src/perl_lrama.y"
                           { (yyval.node) = print_call(p, (yyvsp[-1].node), (yyvsp[0].node), ary(p), (yylsp[-1]).first_line); }
-#line 3730 "mruby-ppism/src/perl_lrama.c"
+#line 3969 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 123: /* expr: PRINT fh comma  */
 #line 427 "mruby-ppism/src/perl_lrama.y"
                    { (yyval.node) = print_call(p, (yyvsp[-2].node), (yyvsp[-1].node), list_items(p, (yyvsp[0].node)), (yylsp[-2]).first_line); }
-#line 3736 "mruby-ppism/src/perl_lrama.c"
+#line 3975 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 124: /* expr: BLOCKOP  */
 #line 428 "mruby-ppism/src/perl_lrama.y"
                          { (yyval.node) = block_op(p, (yyvsp[0].node), mrb_nil_value(), ary(p), (yylsp[0]).first_line); }
-#line 3742 "mruby-ppism/src/perl_lrama.c"
+#line 3981 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 125: /* expr: BLOCKOP comma  */
 #line 429 "mruby-ppism/src/perl_lrama.y"
                   { (yyval.node) = block_op(p, (yyvsp[-1].node), mrb_nil_value(), list_items(p, (yyvsp[0].node)), (yylsp[-1]).first_line); }
-#line 3748 "mruby-ppism/src/perl_lrama.c"
+#line 3987 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 126: /* expr: BLOCKOP bfn  */
 #line 430 "mruby-ppism/src/perl_lrama.y"
                              { (yyval.node) = block_op(p, (yyvsp[-1].node), (yyvsp[0].node), ary(p), (yylsp[-1]).first_line); }
-#line 3754 "mruby-ppism/src/perl_lrama.c"
+#line 3993 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 127: /* expr: BLOCKOP bfn comma  */
 #line 431 "mruby-ppism/src/perl_lrama.y"
                       { (yyval.node) = block_op(p, (yyvsp[-2].node), (yyvsp[-1].node), list_items(p, (yyvsp[0].node)), (yylsp[-2]).first_line); }
-#line 3760 "mruby-ppism/src/perl_lrama.c"
+#line 3999 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 128: /* expr: BLOCKOP bfn ','  */
 #line 432 "mruby-ppism/src/perl_lrama.y"
                                  { (yyval.node) = block_op(p, (yyvsp[-2].node), (yyvsp[-1].node), ary(p), (yylsp[-2]).first_line); }
-#line 3766 "mruby-ppism/src/perl_lrama.c"
+#line 4005 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 129: /* expr: BLOCKOP bfn ',' comma  */
 #line 433 "mruby-ppism/src/perl_lrama.y"
                           { (yyval.node) = block_op(p, (yyvsp[-3].node), (yyvsp[-2].node), list_items(p, (yyvsp[0].node)), (yylsp[-3]).first_line); }
-#line 3772 "mruby-ppism/src/perl_lrama.c"
+#line 4011 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 130: /* expr: BLOCKOP SORTNAME  */
@@ -3776,7 +4015,7 @@ yyreduce:
       {
         (yyval.node) = block_op(p, (yyvsp[-1].node), nd(p, (yylsp[-1]).first_line, "funcref", 1, (yyvsp[0].node)), ary(p), (yylsp[-1]).first_line);
       }
-#line 3780 "mruby-ppism/src/perl_lrama.c"
+#line 4019 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 131: /* expr: BLOCKOP SORTNAME comma  */
@@ -3784,55 +4023,55 @@ yyreduce:
       {
         (yyval.node) = block_op(p, (yyvsp[-2].node), nd(p, (yylsp[-2]).first_line, "funcref", 1, (yyvsp[-1].node)), list_items(p, (yyvsp[0].node)), (yylsp[-2]).first_line);
       }
-#line 3788 "mruby-ppism/src/perl_lrama.c"
+#line 4027 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 133: /* term: post INC  */
 #line 448 "mruby-ppism/src/perl_lrama.y"
              { (yyval.node) = nd(p, (yylsp[-1]).first_line, "postfix", 2, (yyvsp[0].node), (yyvsp[-1].node)); }
-#line 3794 "mruby-ppism/src/perl_lrama.c"
+#line 4033 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 134: /* term: post DEC  */
 #line 449 "mruby-ppism/src/perl_lrama.y"
              { (yyval.node) = nd(p, (yylsp[-1]).first_line, "postfix", 2, (yyvsp[0].node), (yyvsp[-1].node)); }
-#line 3800 "mruby-ppism/src/perl_lrama.c"
+#line 4039 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 135: /* term: INC term  */
 #line 450 "mruby-ppism/src/perl_lrama.y"
              { (yyval.node) = nd(p, (yylsp[-1]).first_line, "unop", 2, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 3806 "mruby-ppism/src/perl_lrama.c"
+#line 4045 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 136: /* term: DEC term  */
 #line 451 "mruby-ppism/src/perl_lrama.y"
              { (yyval.node) = nd(p, (yylsp[-1]).first_line, "unop", 2, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 3812 "mruby-ppism/src/perl_lrama.c"
+#line 4051 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 137: /* term: LOCAL post  */
 #line 452 "mruby-ppism/src/perl_lrama.y"
                { (yyval.node) = nd(p, (yylsp[0]).first_line, "local", 1, one(p, (yyvsp[0].node))); }
-#line 3818 "mruby-ppism/src/perl_lrama.c"
+#line 4057 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 138: /* term: LOCAL DECL_LPAREN localvars ')'  */
 #line 453 "mruby-ppism/src/perl_lrama.y"
                                     { (yyval.node) = nd(p, (yylsp[-2]).first_line, "local", 1, (yyvsp[-1].node)); }
-#line 3824 "mruby-ppism/src/perl_lrama.c"
+#line 4063 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 141: /* post: post ARROW '(' ')'  */
 #line 460 "mruby-ppism/src/perl_lrama.y"
                        { (yyval.node) = nd(p, (yylsp[-2]).first_line, "call_ref", 2, (yyvsp[-3].node), ary(p)); }
-#line 3830 "mruby-ppism/src/perl_lrama.c"
+#line 4069 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 142: /* post: post ARROW '(' lowexpr ')'  */
 #line 461 "mruby-ppism/src/perl_lrama.y"
                                { (yyval.node) = nd(p, (yylsp[-3]).first_line, "call_ref", 2, (yyvsp[-4].node), list_items(p, (yyvsp[-1].node))); }
-#line 3836 "mruby-ppism/src/perl_lrama.c"
+#line 4075 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 143: /* post: post ARROW SIGIL_A '[' lowexpr ']'  */
@@ -3840,7 +4079,7 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-4]).first_line, "aslice_ref", 2, (yyvsp[-5].node), index_list(p, (yyvsp[-1].node), (yylsp[-4]).first_line));
       }
-#line 3844 "mruby-ppism/src/perl_lrama.c"
+#line 4083 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 144: /* post: post ARROW SIGIL_A SLICE_LBRACE lowexpr '}'  */
@@ -3848,7 +4087,7 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-4]).first_line, "hslice_ref", 2, (yyvsp[-5].node), index_list(p, (yyvsp[-1].node), (yylsp[-4]).first_line));
       }
-#line 3852 "mruby-ppism/src/perl_lrama.c"
+#line 4091 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 145: /* post: post ARROW DEREF_STAR  */
@@ -3856,19 +4095,19 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-1]).first_line, "deref", 2, keep(p, mrb_str_substr(p->mrb, (yyvsp[0].node), 0, 1)), (yyvsp[-2].node));
       }
-#line 3860 "mruby-ppism/src/perl_lrama.c"
+#line 4099 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 146: /* post: post ARROW METHNAME  */
 #line 474 "mruby-ppism/src/perl_lrama.y"
                                        { (yyval.node) = nd(p, (yylsp[-1]).first_line, "method", 3, (yyvsp[-2].node), (yyvsp[0].node), ary(p)); }
-#line 3866 "mruby-ppism/src/perl_lrama.c"
+#line 4105 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 147: /* post: post ARROW METHNAME '(' ')'  */
 #line 475 "mruby-ppism/src/perl_lrama.y"
                                 { (yyval.node) = nd(p, (yylsp[-3]).first_line, "method", 3, (yyvsp[-4].node), (yyvsp[-2].node), ary(p)); }
-#line 3872 "mruby-ppism/src/perl_lrama.c"
+#line 4111 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 148: /* post: post ARROW METHNAME '(' lowexpr ')'  */
@@ -3876,61 +4115,61 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-4]).first_line, "method", 3, (yyvsp[-5].node), (yyvsp[-3].node), list_items(p, (yyvsp[-1].node)));
       }
-#line 3880 "mruby-ppism/src/perl_lrama.c"
+#line 4119 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 149: /* subs: SCALAR '[' lowexpr ']'  */
 #line 485 "mruby-ppism/src/perl_lrama.y"
                            { (yyval.node) = nd(p, (yylsp[-3]).first_line, "elem", 2, (yyvsp[-3].node), (yyvsp[-1].node)); }
-#line 3886 "mruby-ppism/src/perl_lrama.c"
+#line 4125 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 150: /* subs: SCALAR hsub  */
 #line 486 "mruby-ppism/src/perl_lrama.y"
                 { (yyval.node) = nd(p, (yylsp[-1]).first_line, "helem", 2, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 3892 "mruby-ppism/src/perl_lrama.c"
+#line 4131 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 151: /* subs: SIGIL_S deref_target '[' lowexpr ']'  */
 #line 487 "mruby-ppism/src/perl_lrama.y"
                                          { (yyval.node) = nd(p, (yylsp[-4]).first_line, "index", 2, (yyvsp[-3].node), (yyvsp[-1].node)); }
-#line 3898 "mruby-ppism/src/perl_lrama.c"
+#line 4137 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 152: /* subs: SIGIL_S deref_target hsub  */
 #line 488 "mruby-ppism/src/perl_lrama.y"
                               { (yyval.node) = nd(p, (yylsp[-2]).first_line, "hindex", 2, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 3904 "mruby-ppism/src/perl_lrama.c"
+#line 4143 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 153: /* subs: post ARROW '[' lowexpr ']'  */
 #line 489 "mruby-ppism/src/perl_lrama.y"
                                { (yyval.node) = nd(p, (yylsp[-3]).first_line, "index", 2, (yyvsp[-4].node), (yyvsp[-1].node)); }
-#line 3910 "mruby-ppism/src/perl_lrama.c"
+#line 4149 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 154: /* subs: post ARROW hsub  */
 #line 490 "mruby-ppism/src/perl_lrama.y"
                     { (yyval.node) = nd(p, (yylsp[-1]).first_line, "hindex", 2, (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 3916 "mruby-ppism/src/perl_lrama.c"
+#line 4155 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 155: /* subs: subs '[' lowexpr ']'  */
 #line 491 "mruby-ppism/src/perl_lrama.y"
                          { (yyval.node) = nd(p, (yylsp[-2]).first_line, "index", 2, (yyvsp[-3].node), (yyvsp[-1].node)); }
-#line 3922 "mruby-ppism/src/perl_lrama.c"
+#line 4161 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 156: /* subs: subs hsub  */
 #line 492 "mruby-ppism/src/perl_lrama.y"
               { (yyval.node) = nd(p, (yylsp[0]).first_line, "hindex", 2, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 3928 "mruby-ppism/src/perl_lrama.c"
+#line 4167 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 157: /* hsub: SUB_LBRACE BAREKEY '}'  */
 #line 497 "mruby-ppism/src/perl_lrama.y"
                            { (yyval.node) = nd(p, (yylsp[-2]).first_line, "str", 1, (yyvsp[-1].node)); }
-#line 3934 "mruby-ppism/src/perl_lrama.c"
+#line 4173 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 158: /* hsub: SUB_LBRACE '-' BAREKEY '}'  */
@@ -3940,55 +4179,55 @@ yyreduce:
         mrb_str_concat(p->mrb, s, (yyvsp[-1].node));
         (yyval.node) = nd(p, (yylsp[-3]).first_line, "str", 1, s);
       }
-#line 3944 "mruby-ppism/src/perl_lrama.c"
+#line 4183 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 159: /* hsub: SUB_LBRACE lowexpr '}'  */
 #line 504 "mruby-ppism/src/perl_lrama.y"
                            { (yyval.node) = (yyvsp[-1].node); }
-#line 3950 "mruby-ppism/src/perl_lrama.c"
+#line 4189 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 160: /* primary: NUM  */
 #line 508 "mruby-ppism/src/perl_lrama.y"
         { (yyval.node) = nd(p, (yylsp[0]).first_line, "num", 1, (yyvsp[0].node)); }
-#line 3956 "mruby-ppism/src/perl_lrama.c"
+#line 4195 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 161: /* primary: STR  */
 #line 509 "mruby-ppism/src/perl_lrama.y"
         { (yyval.node) = nd(p, (yylsp[0]).first_line, "str", 1, (yyvsp[0].node)); }
-#line 3962 "mruby-ppism/src/perl_lrama.c"
+#line 4201 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 163: /* primary: SCALAR  */
 #line 511 "mruby-ppism/src/perl_lrama.y"
                           { (yyval.node) = nd(p, (yylsp[0]).first_line, "sv", 1, (yyvsp[0].node)); }
-#line 3968 "mruby-ppism/src/perl_lrama.c"
+#line 4207 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 164: /* primary: ARRAY  */
 #line 512 "mruby-ppism/src/perl_lrama.y"
                          { (yyval.node) = nd(p, (yylsp[0]).first_line, "av", 1, (yyvsp[0].node)); }
-#line 3974 "mruby-ppism/src/perl_lrama.c"
+#line 4213 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 165: /* primary: HASH  */
 #line 513 "mruby-ppism/src/perl_lrama.y"
                         { (yyval.node) = nd(p, (yylsp[0]).first_line, "hv", 1, (yyvsp[0].node)); }
-#line 3980 "mruby-ppism/src/perl_lrama.c"
+#line 4219 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 166: /* primary: ARYLEN  */
 #line 514 "mruby-ppism/src/perl_lrama.y"
            { (yyval.node) = nd(p, (yylsp[0]).first_line, "arylen", 1, (yyvsp[0].node)); }
-#line 3986 "mruby-ppism/src/perl_lrama.c"
+#line 4225 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 167: /* primary: QW  */
 #line 515 "mruby-ppism/src/perl_lrama.y"
        { (yyval.node) = qw_list(p, (yyvsp[0].node), (yylsp[0]).first_line); }
-#line 3992 "mruby-ppism/src/perl_lrama.c"
+#line 4231 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 168: /* primary: ARRAY '[' lowexpr ']'  */
@@ -3996,7 +4235,7 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-3]).first_line, "slice", 2, (yyvsp[-3].node), index_list(p, (yyvsp[-1].node), (yylsp[-3]).first_line));
       }
-#line 4000 "mruby-ppism/src/perl_lrama.c"
+#line 4239 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 169: /* primary: ARRAY hsub  */
@@ -4004,7 +4243,7 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-1]).first_line, "hslice", 2, (yyvsp[-1].node), index_list(p, (yyvsp[0].node), (yylsp[-1]).first_line));
       }
-#line 4008 "mruby-ppism/src/perl_lrama.c"
+#line 4247 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 170: /* primary: HASH SLICE_LBRACE lowexpr '}'  */
@@ -4012,7 +4251,7 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-3]).first_line, "kvslice", 2, (yyvsp[-3].node), index_list(p, (yyvsp[-1].node), (yylsp[-3]).first_line));
       }
-#line 4016 "mruby-ppism/src/perl_lrama.c"
+#line 4255 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 171: /* primary: HASH '[' lowexpr ']'  */
@@ -4020,31 +4259,31 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-3]).first_line, "kvslice_index", 2, (yyvsp[-3].node), index_list(p, (yyvsp[-1].node), (yylsp[-3]).first_line));
       }
-#line 4024 "mruby-ppism/src/perl_lrama.c"
+#line 4263 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 172: /* primary: '(' ')'  */
 #line 532 "mruby-ppism/src/perl_lrama.y"
                            { (yyval.node) = nd(p, (yylsp[-1]).first_line, "list", 1, ary(p)); }
-#line 4030 "mruby-ppism/src/perl_lrama.c"
+#line 4269 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 173: /* primary: '(' RPAREN_X  */
 #line 533 "mruby-ppism/src/perl_lrama.y"
                  { (yyval.node) = nd(p, (yylsp[-1]).first_line, "list", 1, ary(p)); }
-#line 4036 "mruby-ppism/src/perl_lrama.c"
+#line 4275 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 174: /* primary: '(' lowexpr ')'  */
 #line 534 "mruby-ppism/src/perl_lrama.y"
                                    { (yyval.node) = paren(p, (yyvsp[-1].node), FALSE, (yylsp[-2]).first_line); }
-#line 4042 "mruby-ppism/src/perl_lrama.c"
+#line 4281 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 175: /* primary: '(' lowexpr RPAREN_X  */
 #line 535 "mruby-ppism/src/perl_lrama.y"
                          { (yyval.node) = paren(p, (yyvsp[-1].node), TRUE, (yylsp[-2]).first_line); }
-#line 4048 "mruby-ppism/src/perl_lrama.c"
+#line 4287 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 176: /* primary: '(' ')' '[' lowexpr ']'  */
@@ -4053,7 +4292,7 @@ yyreduce:
         mrb_value l = nd(p, (yylsp[-4]).first_line, "list", 1, ary(p));
         (yyval.node) = nd(p, (yylsp[-4]).first_line, "lslice", 2, l, index_list(p, (yyvsp[-1].node), (yylsp[-4]).first_line));
       }
-#line 4057 "mruby-ppism/src/perl_lrama.c"
+#line 4296 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 177: /* primary: '(' lowexpr ')' '[' lowexpr ']'  */
@@ -4062,211 +4301,211 @@ yyreduce:
         (yyval.node) = nd(p, (yylsp[-5]).first_line, "lslice", 2, index_list(p, (yyvsp[-4].node), (yylsp[-5]).first_line),
                 index_list(p, (yyvsp[-1].node), (yylsp[-5]).first_line));
       }
-#line 4066 "mruby-ppism/src/perl_lrama.c"
+#line 4305 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 178: /* primary: '[' ']'  */
 #line 546 "mruby-ppism/src/perl_lrama.y"
             { (yyval.node) = nd(p, (yylsp[-1]).first_line, "anon_array", 1, ary(p)); }
-#line 4072 "mruby-ppism/src/perl_lrama.c"
+#line 4311 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 179: /* primary: '[' lowexpr ']'  */
 #line 547 "mruby-ppism/src/perl_lrama.y"
                     { (yyval.node) = nd(p, (yylsp[-2]).first_line, "anon_array", 1, list_items(p, (yyvsp[-1].node))); }
-#line 4078 "mruby-ppism/src/perl_lrama.c"
+#line 4317 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 180: /* primary: ANON_LBRACE '}'  */
 #line 548 "mruby-ppism/src/perl_lrama.y"
                     { (yyval.node) = nd(p, (yylsp[-1]).first_line, "anon_hash", 1, ary(p)); }
-#line 4084 "mruby-ppism/src/perl_lrama.c"
+#line 4323 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 181: /* primary: ANON_LBRACE lowexpr '}'  */
 #line 549 "mruby-ppism/src/perl_lrama.y"
                             { (yyval.node) = nd(p, (yylsp[-2]).first_line, "anon_hash", 1, list_items(p, (yyvsp[-1].node))); }
-#line 4090 "mruby-ppism/src/perl_lrama.c"
+#line 4329 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 182: /* primary: FUNC '(' ')'  */
 #line 550 "mruby-ppism/src/perl_lrama.y"
                  { (yyval.node) = nd(p, (yylsp[-2]).first_line, "call", 2, (yyvsp[-2].node), ary(p)); }
-#line 4096 "mruby-ppism/src/perl_lrama.c"
+#line 4335 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 183: /* primary: FUNC '(' lowexpr ')'  */
 #line 551 "mruby-ppism/src/perl_lrama.y"
                          { (yyval.node) = nd(p, (yylsp[-3]).first_line, "call", 2, (yyvsp[-3].node), list_items(p, (yyvsp[-1].node))); }
-#line 4102 "mruby-ppism/src/perl_lrama.c"
+#line 4341 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 184: /* primary: WORD0  */
 #line 552 "mruby-ppism/src/perl_lrama.y"
           { (yyval.node) = nd(p, (yylsp[0]).first_line, "call", 2, (yyvsp[0].node), ary(p)); }
-#line 4108 "mruby-ppism/src/perl_lrama.c"
+#line 4347 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 185: /* primary: PRINT0  */
 #line 553 "mruby-ppism/src/perl_lrama.y"
            { (yyval.node) = print_call(p, (yyvsp[0].node), mrb_nil_value(), ary(p), (yylsp[0]).first_line); }
-#line 4114 "mruby-ppism/src/perl_lrama.c"
+#line 4353 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 186: /* primary: FATWORD  */
 #line 554 "mruby-ppism/src/perl_lrama.y"
             { (yyval.node) = nd(p, (yylsp[0]).first_line, "str", 1, (yyvsp[0].node)); }
-#line 4120 "mruby-ppism/src/perl_lrama.c"
+#line 4359 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 187: /* primary: CLASSWORD  */
 #line 555 "mruby-ppism/src/perl_lrama.y"
               { (yyval.node) = nd(p, (yylsp[0]).first_line, "str", 1, (yyvsp[0].node)); }
-#line 4126 "mruby-ppism/src/perl_lrama.c"
+#line 4365 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 188: /* primary: PKGNAME  */
 #line 556 "mruby-ppism/src/perl_lrama.y"
             { (yyval.node) = nd(p, (yylsp[0]).first_line, "package_name", 0); }
-#line 4132 "mruby-ppism/src/perl_lrama.c"
+#line 4371 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 189: /* primary: SUBWORD  */
 #line 557 "mruby-ppism/src/perl_lrama.y"
             { (yyval.node) = nd(p, (yylsp[0]).first_line, "call", 2, (yyvsp[0].node), ary(p)); }
-#line 4138 "mruby-ppism/src/perl_lrama.c"
+#line 4377 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 190: /* primary: XRETURN0  */
 #line 558 "mruby-ppism/src/perl_lrama.y"
              { (yyval.node) = nd(p, (yylsp[0]).first_line, "return", 1, mrb_nil_value()); }
-#line 4144 "mruby-ppism/src/perl_lrama.c"
+#line 4383 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 191: /* primary: XLAST  */
 #line 559 "mruby-ppism/src/perl_lrama.y"
           { (yyval.node) = nd(p, (yylsp[0]).first_line, "last", 0); }
-#line 4150 "mruby-ppism/src/perl_lrama.c"
+#line 4389 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 192: /* primary: XLAST LOOPLABEL  */
 #line 560 "mruby-ppism/src/perl_lrama.y"
                     { (yyval.node) = nd(p, (yylsp[-1]).first_line, "last", 1, (yyvsp[0].node)); }
-#line 4156 "mruby-ppism/src/perl_lrama.c"
+#line 4395 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 193: /* primary: XNEXT  */
 #line 561 "mruby-ppism/src/perl_lrama.y"
           { (yyval.node) = nd(p, (yylsp[0]).first_line, "next", 0); }
-#line 4162 "mruby-ppism/src/perl_lrama.c"
+#line 4401 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 194: /* primary: XNEXT LOOPLABEL  */
 #line 562 "mruby-ppism/src/perl_lrama.y"
                     { (yyval.node) = nd(p, (yylsp[-1]).first_line, "next", 1, (yyvsp[0].node)); }
-#line 4168 "mruby-ppism/src/perl_lrama.c"
+#line 4407 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 195: /* primary: XREDO  */
 #line 563 "mruby-ppism/src/perl_lrama.y"
           { (yyval.node) = nd(p, (yylsp[0]).first_line, "redo", 0); }
-#line 4174 "mruby-ppism/src/perl_lrama.c"
+#line 4413 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 196: /* primary: XREDO LOOPLABEL  */
 #line 564 "mruby-ppism/src/perl_lrama.y"
                     { (yyval.node) = nd(p, (yylsp[-1]).first_line, "redo", 1, (yyvsp[0].node)); }
-#line 4180 "mruby-ppism/src/perl_lrama.c"
+#line 4419 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 197: /* primary: MY myvar  */
 #line 566 "mruby-ppism/src/perl_lrama.y"
              { (yyval.node) = decl(p, "my", one(p, (yyvsp[0].node)), (yylsp[0]).first_line); }
-#line 4186 "mruby-ppism/src/perl_lrama.c"
+#line 4425 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 198: /* primary: MY DECL_LPAREN myvars ')'  */
 #line 567 "mruby-ppism/src/perl_lrama.y"
                               { (yyval.node) = decl(p, "mylist", (yyvsp[-1].node), (yylsp[-2]).first_line); }
-#line 4192 "mruby-ppism/src/perl_lrama.c"
+#line 4431 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 199: /* primary: OUR myvar  */
 #line 568 "mruby-ppism/src/perl_lrama.y"
               { (yyval.node) = decl(p, "our", one(p, (yyvsp[0].node)), (yylsp[0]).first_line); }
-#line 4198 "mruby-ppism/src/perl_lrama.c"
+#line 4437 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 200: /* primary: OUR DECL_LPAREN myvars ')'  */
 #line 569 "mruby-ppism/src/perl_lrama.y"
                                { (yyval.node) = decl(p, "our", (yyvsp[-1].node), (yylsp[-2]).first_line); }
-#line 4204 "mruby-ppism/src/perl_lrama.c"
+#line 4443 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 201: /* primary: STATE myvar  */
 #line 570 "mruby-ppism/src/perl_lrama.y"
                 { (yyval.node) = decl(p, "state", one(p, (yyvsp[0].node)), (yylsp[0]).first_line); }
-#line 4210 "mruby-ppism/src/perl_lrama.c"
+#line 4449 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 202: /* primary: STATE DECL_LPAREN myvars ')'  */
 #line 571 "mruby-ppism/src/perl_lrama.y"
                                  { (yyval.node) = decl(p, "state", (yyvsp[-1].node), (yylsp[-2]).first_line); }
-#line 4216 "mruby-ppism/src/perl_lrama.c"
+#line 4455 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 203: /* primary: SIGIL_S deref_target  */
 #line 572 "mruby-ppism/src/perl_lrama.y"
                                         { (yyval.node) = deref(p, (yyvsp[-1].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 4222 "mruby-ppism/src/perl_lrama.c"
+#line 4461 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 204: /* primary: SIGIL_A deref_target  */
 #line 573 "mruby-ppism/src/perl_lrama.y"
                          { (yyval.node) = deref(p, (yyvsp[-1].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 4228 "mruby-ppism/src/perl_lrama.c"
+#line 4467 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 205: /* primary: SIGIL_H deref_target  */
 #line 574 "mruby-ppism/src/perl_lrama.y"
                          { (yyval.node) = deref(p, (yyvsp[-1].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 4234 "mruby-ppism/src/perl_lrama.c"
+#line 4473 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 206: /* primary: SIGIL_N deref_target  */
 #line 575 "mruby-ppism/src/perl_lrama.y"
                          { (yyval.node) = deref(p, (yyvsp[-1].node), (yyvsp[0].node), (yylsp[-1]).first_line); }
-#line 4240 "mruby-ppism/src/perl_lrama.c"
+#line 4479 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 207: /* primary: AMP AMPNAME  */
 #line 576 "mruby-ppism/src/perl_lrama.y"
                                { (yyval.node) = nd(p, (yylsp[-1]).first_line, "call", 2, (yyvsp[0].node), ary(p)); }
-#line 4246 "mruby-ppism/src/perl_lrama.c"
+#line 4485 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 208: /* primary: AMP AMPNAME '(' ')'  */
 #line 577 "mruby-ppism/src/perl_lrama.y"
                         { (yyval.node) = nd(p, (yylsp[-3]).first_line, "call", 2, (yyvsp[-2].node), ary(p)); }
-#line 4252 "mruby-ppism/src/perl_lrama.c"
+#line 4491 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 209: /* primary: AMP AMPNAME '(' lowexpr ')'  */
 #line 578 "mruby-ppism/src/perl_lrama.y"
                                 { (yyval.node) = nd(p, (yylsp[-4]).first_line, "call", 2, (yyvsp[-3].node), list_items(p, (yyvsp[-1].node))); }
-#line 4258 "mruby-ppism/src/perl_lrama.c"
+#line 4497 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 210: /* primary: AMP deref_target  */
 #line 579 "mruby-ppism/src/perl_lrama.y"
                                     { (yyval.node) = nd(p, (yylsp[-1]).first_line, "call_ref", 2, (yyvsp[0].node), ary(p)); }
-#line 4264 "mruby-ppism/src/perl_lrama.c"
+#line 4503 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 211: /* primary: AMP deref_target '(' ')'  */
 #line 580 "mruby-ppism/src/perl_lrama.y"
                              { (yyval.node) = nd(p, (yylsp[-3]).first_line, "call_ref", 2, (yyvsp[-2].node), ary(p)); }
-#line 4270 "mruby-ppism/src/perl_lrama.c"
+#line 4509 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 212: /* primary: AMP deref_target '(' lowexpr ')'  */
@@ -4274,7 +4513,7 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-4]).first_line, "call_ref", 2, (yyvsp[-3].node), list_items(p, (yyvsp[-1].node)));
       }
-#line 4278 "mruby-ppism/src/perl_lrama.c"
+#line 4517 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 213: /* primary: ANONSUB sig_opt block  */
@@ -4282,25 +4521,25 @@ yyreduce:
       {
         (yyval.node) = nd(p, (yylsp[-2]).first_line, "anon_sub", 1, sub_body(p, (yyvsp[-1].node), (yyvsp[0].node), (yylsp[-2]).first_line));
       }
-#line 4286 "mruby-ppism/src/perl_lrama.c"
+#line 4525 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 214: /* primary: DO block  */
 #line 589 "mruby-ppism/src/perl_lrama.y"
              { (yyval.node) = nd(p, (yylsp[-1]).first_line, "do_block", 1, (yyvsp[0].node)); }
-#line 4292 "mruby-ppism/src/perl_lrama.c"
+#line 4531 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 215: /* primary: EVAL block  */
 #line 590 "mruby-ppism/src/perl_lrama.y"
                { (yyval.node) = nd(p, (yylsp[-1]).first_line, "eval_block", 1, (yyvsp[0].node)); }
-#line 4298 "mruby-ppism/src/perl_lrama.c"
+#line 4537 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 216: /* primary: PRINT_P '(' ')'  */
 #line 591 "mruby-ppism/src/perl_lrama.y"
                     { (yyval.node) = print_call(p, (yyvsp[-2].node), mrb_nil_value(), ary(p), (yylsp[-2]).first_line); }
-#line 4304 "mruby-ppism/src/perl_lrama.c"
+#line 4543 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 217: /* primary: PRINT_P '(' lowexpr ')'  */
@@ -4308,25 +4547,25 @@ yyreduce:
       {
         (yyval.node) = print_call(p, (yyvsp[-3].node), mrb_nil_value(), list_items(p, (yyvsp[-1].node)), (yylsp[-3]).first_line);
       }
-#line 4312 "mruby-ppism/src/perl_lrama.c"
+#line 4551 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 218: /* primary: PRINT_P '(' fh ')'  */
 #line 596 "mruby-ppism/src/perl_lrama.y"
                        { (yyval.node) = print_call(p, (yyvsp[-3].node), (yyvsp[-1].node), ary(p), (yylsp[-3]).first_line); }
-#line 4318 "mruby-ppism/src/perl_lrama.c"
+#line 4557 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 219: /* primary: PRINT_P '(' fh lowexpr ')'  */
 #line 597 "mruby-ppism/src/perl_lrama.y"
                                { (yyval.node) = print_call(p, (yyvsp[-4].node), (yyvsp[-2].node), list_items(p, (yyvsp[-1].node)), (yylsp[-4]).first_line); }
-#line 4324 "mruby-ppism/src/perl_lrama.c"
+#line 4563 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 220: /* primary: BLOCKOP_P '(' ')'  */
 #line 598 "mruby-ppism/src/perl_lrama.y"
                       { (yyval.node) = block_op(p, (yyvsp[-2].node), mrb_nil_value(), ary(p), (yylsp[-2]).first_line); }
-#line 4330 "mruby-ppism/src/perl_lrama.c"
+#line 4569 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 221: /* primary: BLOCKOP_P '(' lowexpr ')'  */
@@ -4334,25 +4573,25 @@ yyreduce:
       {
         (yyval.node) = block_op(p, (yyvsp[-3].node), mrb_nil_value(), list_items(p, (yyvsp[-1].node)), (yylsp[-3]).first_line);
       }
-#line 4338 "mruby-ppism/src/perl_lrama.c"
+#line 4577 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 222: /* primary: BLOCKOP_P '(' bfn ')'  */
 #line 603 "mruby-ppism/src/perl_lrama.y"
                           { (yyval.node) = block_op(p, (yyvsp[-3].node), (yyvsp[-1].node), ary(p), (yylsp[-3]).first_line); }
-#line 4344 "mruby-ppism/src/perl_lrama.c"
+#line 4583 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 223: /* primary: BLOCKOP_P '(' bfn lowexpr ')'  */
 #line 604 "mruby-ppism/src/perl_lrama.y"
                                   { (yyval.node) = block_op(p, (yyvsp[-4].node), (yyvsp[-2].node), list_items(p, (yyvsp[-1].node)), (yylsp[-4]).first_line); }
-#line 4350 "mruby-ppism/src/perl_lrama.c"
+#line 4589 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 224: /* primary: BLOCKOP_P '(' bfn ',' ')'  */
 #line 605 "mruby-ppism/src/perl_lrama.y"
                               { (yyval.node) = block_op(p, (yyvsp[-4].node), (yyvsp[-2].node), ary(p), (yylsp[-4]).first_line); }
-#line 4356 "mruby-ppism/src/perl_lrama.c"
+#line 4595 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 225: /* primary: BLOCKOP_P '(' bfn ',' lowexpr ')'  */
@@ -4360,7 +4599,7 @@ yyreduce:
       {
         (yyval.node) = block_op(p, (yyvsp[-5].node), (yyvsp[-3].node), list_items(p, (yyvsp[-1].node)), (yylsp[-5]).first_line);
       }
-#line 4364 "mruby-ppism/src/perl_lrama.c"
+#line 4603 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 226: /* primary: BLOCKOP_P '(' SORTNAME ')'  */
@@ -4368,7 +4607,7 @@ yyreduce:
       {
         (yyval.node) = block_op(p, (yyvsp[-3].node), nd(p, (yylsp[-3]).first_line, "funcref", 1, (yyvsp[-1].node)), ary(p), (yylsp[-3]).first_line);
       }
-#line 4372 "mruby-ppism/src/perl_lrama.c"
+#line 4611 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 227: /* primary: BLOCKOP_P '(' SORTNAME lowexpr ')'  */
@@ -4376,13 +4615,13 @@ yyreduce:
       {
         (yyval.node) = block_op(p, (yyvsp[-4].node), nd(p, (yylsp[-4]).first_line, "funcref", 1, (yyvsp[-2].node)), list_items(p, (yyvsp[-1].node)), (yylsp[-4]).first_line);
       }
-#line 4380 "mruby-ppism/src/perl_lrama.c"
+#line 4619 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 228: /* deref_target: SCALAR  */
 #line 622 "mruby-ppism/src/perl_lrama.y"
            { (yyval.node) = nd(p, (yylsp[0]).first_line, "sv", 1, (yyvsp[0].node)); }
-#line 4386 "mruby-ppism/src/perl_lrama.c"
+#line 4625 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 229: /* deref_target: DEREF_LBRACE DEREF_NAME '}'  */
@@ -4393,89 +4632,89 @@ yyreduce:
         v[1] = (yyvsp[-1].node);
         (yyval.node) = keep(p, mrb_ary_new_from_values(p->mrb, 2, v));
       }
-#line 4397 "mruby-ppism/src/perl_lrama.c"
+#line 4636 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 230: /* deref_target: DEREF_LBRACE lowexpr '}'  */
 #line 630 "mruby-ppism/src/perl_lrama.y"
                              { (yyval.node) = (yyvsp[-1].node); }
-#line 4403 "mruby-ppism/src/perl_lrama.c"
+#line 4642 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 232: /* fh: FHSCALAR  */
 #line 637 "mruby-ppism/src/perl_lrama.y"
              { (yyval.node) = nd(p, (yylsp[0]).first_line, "sv", 1, (yyvsp[0].node)); }
-#line 4409 "mruby-ppism/src/perl_lrama.c"
+#line 4648 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 233: /* fh: FH_LBRACE lowexpr '}'  */
 #line 638 "mruby-ppism/src/perl_lrama.y"
                           { (yyval.node) = (yyvsp[-1].node); }
-#line 4415 "mruby-ppism/src/perl_lrama.c"
+#line 4654 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 234: /* bfn: block  */
 #line 642 "mruby-ppism/src/perl_lrama.y"
           { (yyval.node) = nd(p, (yylsp[0]).first_line, "block_fn", 1, (yyvsp[0].node)); }
-#line 4421 "mruby-ppism/src/perl_lrama.c"
+#line 4660 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 235: /* myvar: SCALAR  */
 #line 646 "mruby-ppism/src/perl_lrama.y"
            { (yyval.node) = nd(p, (yylsp[0]).first_line, "sv", 1, (yyvsp[0].node)); }
-#line 4427 "mruby-ppism/src/perl_lrama.c"
+#line 4666 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 236: /* myvar: ARRAY  */
 #line 647 "mruby-ppism/src/perl_lrama.y"
           { (yyval.node) = nd(p, (yylsp[0]).first_line, "av", 1, (yyvsp[0].node)); }
-#line 4433 "mruby-ppism/src/perl_lrama.c"
+#line 4672 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 237: /* myvar: HASH  */
 #line 648 "mruby-ppism/src/perl_lrama.y"
          { (yyval.node) = nd(p, (yylsp[0]).first_line, "hv", 1, (yyvsp[0].node)); }
-#line 4439 "mruby-ppism/src/perl_lrama.c"
+#line 4678 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 238: /* myvars: %empty  */
 #line 653 "mruby-ppism/src/perl_lrama.y"
            { (yyval.node) = ary(p); }
-#line 4445 "mruby-ppism/src/perl_lrama.c"
+#line 4684 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 239: /* myvars: myvars myvar  */
 #line 654 "mruby-ppism/src/perl_lrama.y"
                  { (yyval.node) = push(p, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 4451 "mruby-ppism/src/perl_lrama.c"
+#line 4690 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 240: /* myvars: myvars myvar ','  */
 #line 655 "mruby-ppism/src/perl_lrama.y"
                      { (yyval.node) = push(p, (yyvsp[-2].node), (yyvsp[-1].node)); }
-#line 4457 "mruby-ppism/src/perl_lrama.c"
+#line 4696 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 241: /* localvars: %empty  */
 #line 659 "mruby-ppism/src/perl_lrama.y"
            { (yyval.node) = ary(p); }
-#line 4463 "mruby-ppism/src/perl_lrama.c"
+#line 4702 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 242: /* localvars: localvars post  */
 #line 660 "mruby-ppism/src/perl_lrama.y"
                    { (yyval.node) = push(p, (yyvsp[-1].node), (yyvsp[0].node)); }
-#line 4469 "mruby-ppism/src/perl_lrama.c"
+#line 4708 "mruby-ppism/src/perl_lrama.c"
     break;
 
   case 243: /* localvars: localvars post ','  */
 #line 661 "mruby-ppism/src/perl_lrama.y"
                        { (yyval.node) = push(p, (yyvsp[-2].node), (yyvsp[-1].node)); }
-#line 4475 "mruby-ppism/src/perl_lrama.c"
+#line 4714 "mruby-ppism/src/perl_lrama.c"
     break;
 
 
-#line 4479 "mruby-ppism/src/perl_lrama.c"
+#line 4718 "mruby-ppism/src/perl_lrama.c"
 
       default: break;
     }
@@ -4503,11 +4742,10 @@ yyreduce:
      that goes to, based on the state we popped back to and the rule
      number reduced by.  */
   {
-    const int yylhs = yyr1[yyn] - YYNTOKENS;
-    const int yyi = yypgoto[yylhs] + *yyssp;
+    const int yyi = yygotobase + *yyssp;
     yystate = (0 <= yyi && yyi <= YYLAST && yycheck[yyi] == *yyssp
                ? yytable[yyi]
-               : yydefgoto[yylhs]);
+               : yygotodefault);
   }
 
   goto yynewstate;

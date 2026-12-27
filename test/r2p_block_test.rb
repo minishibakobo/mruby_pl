@@ -4,6 +4,7 @@ require_relative "r2p/helper"
 # last argument, yield calls it.
 class R2PBlockTest < Minitest::Test
   include R2PAssertions
+  parallelize_me!
 
   def test_yield_with_two_values
     assert_same_as_ruby(<<~RUBY)

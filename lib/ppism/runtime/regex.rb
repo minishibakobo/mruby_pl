@@ -82,10 +82,6 @@ module Ppism
       out
     end
 
-    def self.set_match(md)
-      @last_match = md
-    end
-
     def self.cap(n)
       @last_match ? @last_match[n] : nil
     end

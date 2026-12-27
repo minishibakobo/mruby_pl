@@ -5,6 +5,7 @@
 #
 #   ruby tools/vendor.rb             # picorake vendor runs this
 #   ruby tools/vendor.rb picoruby    # only the trees named
+require "etc"
 require "yaml"
 require "fileutils"
 require "open3"
@@ -53,7 +54,7 @@ module Vendor
     when "spinel"
       unless File.executable?(File.join(dir(name), "bin", "spinel"))
         run "make", "-C", dir(name), "deps"
-        run "make", "-C", dir(name)
+        run "make", "-C", dir(name), "-j#{Etc.nprocessors}"
       end
     end
   end

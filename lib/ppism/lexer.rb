@@ -218,7 +218,6 @@ module Ppism
     QUOTE_LIKE = ["q", "qq", "qw", "m", "qr", "s", "tr", "y"]
 
     def lex_word
-      start = @pos
       word = read_name
       if word == "__END__" || word == "__DATA__"
         line_end = @src.index("\n", @pos)

@@ -3,6 +3,7 @@ require_relative "r2p/helper"
 # Simple classes: a Perl package per class, objects are blessed hashrefs.
 class R2PClassTest < Minitest::Test
   include R2PAssertions
+  parallelize_me!
 
   def test_initialize_attr_reader_and_to_s
     assert_same_as_ruby(<<~RUBY)

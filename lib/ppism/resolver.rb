@@ -43,6 +43,16 @@ module Ppism
       @user_subs
     end
 
+    # Names perl keeps in main whatever the package (besides those not
+    # starting with a letter or _).
+    MAIN_ONLY = ["ENV", "INC", "ARGV", "ARGVOUT", "SIG", "STDIN", "STDOUT", "STDERR", "_"]
+
+    def self.main_only?(name)
+      c = name[0]
+      return true unless c == "_" || (c >= "a" && c <= "z") || (c >= "A" && c <= "Z")
+      MAIN_ONLY.include?(name)
+    end
+
     private
 
     def collect_subs(stmts, package = "main")
@@ -110,16 +120,6 @@ module Ppism
              end
       @scopes[-1][key] = name
       name
-    end
-
-    # Names perl keeps in main whatever the package (besides those not
-    # starting with a letter or _).
-    MAIN_ONLY = ["ENV", "INC", "ARGV", "ARGVOUT", "SIG", "STDIN", "STDOUT", "STDERR", "_"]
-
-    def self.main_only?(name)
-      c = name[0]
-      return true unless c == "_" || (c >= "a" && c <= "z") || (c >= "A" && c <= "Z")
-      MAIN_ONLY.include?(name)
     end
 
     # The package variable a key denotes, written "$n" for main's and

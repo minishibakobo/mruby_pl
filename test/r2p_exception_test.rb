@@ -4,6 +4,7 @@ require_relative "r2p/helper"
 # eval { ...; 1 }.
 class R2PExceptionTest < Minitest::Test
   include R2PAssertions
+  parallelize_me!
 
   def test_raise_a_message_and_rescue_it
     assert_same_as_ruby(<<~RUBY)

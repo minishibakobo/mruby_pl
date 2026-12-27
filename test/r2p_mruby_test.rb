@@ -2,6 +2,8 @@ require_relative "r2p/helper"
 
 # mruby-ppism-r2p: Ruby -> Perl on mruby gives the Perl CRuby gives.
 class R2PMrubyTest < Minitest::Test
+  parallelize_me!
+
   def mruby_convert(src)
     Tempfile.create(["r2p", ".rb"]) do |f|
       f.write(src)

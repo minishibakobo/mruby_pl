@@ -3,6 +3,7 @@ require_relative "r2p/helper"
 # T8: methods on strings and numbers, and format.
 class R2PStringTest < Minitest::Test
   include R2PAssertions
+  parallelize_me!
 
   def test_case_and_length
     assert_same_as_ruby('s = "Hello Perl"; puts s.length, s.size, s.upcase, s.downcase, "rUBY".capitalize, s.reverse, "".empty?, s.empty?')

@@ -1,13 +1,16 @@
 name: test
 
-# picorake test on macOS (the machine the iOS apps are built on) and on Linux,
-# plus Ruby -> Perl on host mruby. Everything outside the repo comes from a
-# pinned commit: picorake from PICORAKE_REF, the rest from vendor.yml.
+# picorake lint and test on macOS (the machine the iOS apps are built on) and
+# on Linux, plus Ruby -> Perl on host mruby. Everything outside the repo comes
+# from a pinned commit or version: the ones below, and vendor.yml.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: test-${{ github.ref }}
@@ -22,38 +25,52 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     env:
-      PICORAKE_REF: df6dc4d56640aa90e6ca6295e5bde727b4d4c202
+      PICORAKE_REF: 04e2c500cf4b15f1b4c8d3ace8110a18f1662b1a
+      PICO_REF: 8edc54e2f961df48fa5a7b00e67188055cbd4845
+      RUBY_BUILD_REF: v20261226
+      PICORUBY_VERSION: "4.1.0"
     steps:
       - uses: actions/checkout@v7
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "4.0"
           bundler-cache: true
 
-      - name: Restore picorake
-        id: picorake
+      - name: Get picorake, and the definition that ruby-build installs PicoRuby with
+        run: |
+          fetch() {
+            git init -q "$RUNNER_TEMP/$1"
+            git -C "$RUNNER_TEMP/$1" fetch -q --depth 1 "$2" "$3"
+            git -C "$RUNNER_TEMP/$1" checkout -q FETCH_HEAD
+          }
+          fetch picorake https://github.com/minishibakobo/picorake "$PICORAKE_REF"
+          fetch pico https://github.com/minishibakobo/picoruby-selfhost "$PICO_REF"
+          fetch ruby-build https://github.com/rbenv/ruby-build "$RUBY_BUILD_REF"
+          echo "$RUNNER_TEMP/picorake/exe" >> "$GITHUB_PATH"
+          echo "PICORUBY=$HOME/picoruby-$PICORUBY_VERSION/bin/picoruby" >> "$GITHUB_ENV"
+
+      - name: Restore PicoRuby
+        id: picoruby
         uses: actions/cache/restore@v6
         with:
-          path: ~/picorake
-          key: picorake-${{ runner.os }}-${{ env.PICORAKE_REF }}
+          path: ~/picoruby-${{ env.PICORUBY_VERSION }}
+          key: picoruby-${{ env.PICORUBY_VERSION }}-${{ runner.os }}-${{ runner.arch }}
 
-      - name: Build picorake
-        if: steps.picorake.outputs.cache-hit != 'true'
+      # PicoRuby's build requires tsort, which Ruby 4.1 has as a gem only.
+      - name: Install PicoRuby
+        if: steps.picoruby.outputs.cache-hit != 'true'
         run: |
-          git init -q "$HOME/picorake"
-          git -C "$HOME/picorake" fetch -q --depth 1 https://github.com/bash0C7/picorake.git "$PICORAKE_REF"
-          git -C "$HOME/picorake" checkout -q FETCH_HEAD
-          "$HOME/picorake/bin/picoruby-vm" ensure
+          gem install tsort --version 0.2.0 --no-document
+          "$RUNNER_TEMP/ruby-build/bin/ruby-build" "$RUNNER_TEMP/pico/ruby-build/picoruby-$PICORUBY_VERSION" "$HOME/picoruby-$PICORUBY_VERSION"
 
-      - name: Save picorake
-        if: steps.picorake.outputs.cache-hit != 'true'
+      - name: Save PicoRuby
+        if: steps.picoruby.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
         with:
-          path: ~/picorake
-          key: picorake-${{ runner.os }}-${{ env.PICORAKE_REF }}
+          path: ~/picoruby-${{ env.PICORUBY_VERSION }}
+          key: picoruby-${{ env.PICORUBY_VERSION }}-${{ runner.os }}-${{ runner.arch }}
 
-      - run: echo "$HOME/picorake/vendor/picoruby/build/host/bin" >> "$GITHUB_PATH"
+      - run: picorake lint
 
       - name: Restore vendor
         id: vendor

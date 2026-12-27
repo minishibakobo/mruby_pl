@@ -110,7 +110,7 @@ module Ppism
         end
       end
 
-      def range_call(node, as)
+      def range_call(node)
         recv = node.receiver
         case node.name
         when :to_a then Exp.new("[#{list_of(recv)}]", ATOM)
@@ -323,7 +323,7 @@ module Ppism
         end
       end
 
-      def block_value_call(node, rt)
+      def block_value_call(node)
         case node.name
         when :count then Exp.new("scalar(grep #{block_fn(node, :cond)} #{list_of(node.receiver)})", ATOM)
         when :any? then Exp.new("scalar(grep #{block_fn(node, :cond)} #{list_of(node.receiver)}) > 0", REL)

@@ -1,5 +1,5 @@
 require_relative "test_helper"
-load File.expand_path("parity/corpus.rb", __dir__)
+require_relative "parity/corpus"
 
 # Every strategy loaded into CRuby must give the tree :descent gives.
 # The Lrama strategy is C and only exists in mruby: see MrubyParityTest.
@@ -18,9 +18,8 @@ class ParityTest < Minitest::Test
     end
   end
 
-  (Ppism::STRATEGIES - [:descent]).each do |strategy|
+  (Ppism.available_parsers - [:descent]).each do |strategy|
     define_method("test_#{strategy}_gives_descent_trees") do
-      skip "#{strategy} is not loaded in CRuby" unless Ppism.available_parsers.include?(strategy)
       self.class.sources.each do |label, src|
         expected = Ppism.parse(src).value
         actual = Ppism.parse(src, parser: strategy)
@@ -30,7 +29,6 @@ class ParityTest < Minitest::Test
     end
 
     define_method("test_#{strategy}_rejects_what_descent_rejects") do
-      skip "#{strategy} is not loaded in CRuby" unless Ppism.available_parsers.include?(strategy)
       PARITY_ERRORS.each do |src|
         refute Ppism.parse(src, parser: strategy).success?, "#{strategy} accepted #{src.inspect}"
       end
@@ -39,6 +37,8 @@ class ParityTest < Minitest::Test
 end
 
 class MrubyParityTest < Minitest::Test
+  parallelize_me!
+
   def test_every_strategy_built_into_mruby_gives_descent_trees
     out, status = run_mruby(File.expand_path("mruby/parity.rb", __dir__), File.expand_path(".", __dir__))
     assert status.success?, out

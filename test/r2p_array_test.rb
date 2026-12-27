@@ -3,6 +3,7 @@ require_relative "r2p/helper"
 # T5: arrays are references, so Ruby's sharing survives.
 class R2PArrayTest < Minitest::Test
   include R2PAssertions
+  parallelize_me!
 
   def test_an_array_is_shared_like_in_ruby
     assert_same_as_ruby('a = [1, 2, 3]; b = a; b << 4; c = a.dup; c << 5; puts a.size, b.size, c.size')
