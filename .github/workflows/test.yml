@@ -56,12 +56,16 @@ jobs:
           path: ~/picoruby-${{ env.PICORUBY_VERSION }}
           key: picoruby-${{ env.PICORUBY_VERSION }}-${{ runner.os }}-${{ runner.arch }}
 
-      # PicoRuby's build requires tsort, which Ruby 4.1 has as a gem only.
+      # PicoRuby's build requires tsort, which Ruby 4.1 has as a gem only, and
+      # OpenSSL, which Homebrew keeps out of the compiler's search path.
       - name: Install PicoRuby
         if: steps.picoruby.outputs.cache-hit != 'true'
         run: |
           gem install tsort --version 0.2.0 --no-document
-          "$RUNNER_TEMP/ruby-build/bin/ruby-build" "$RUNNER_TEMP/pico/ruby-build/picoruby-$PICORUBY_VERSION" "$HOME/picoruby-$PICORUBY_VERSION"
+          if openssl=$(brew --prefix --installed openssl@4 2>/dev/null || brew --prefix --installed openssl@3 2>/dev/null); then
+            export CPATH="$openssl/include" LIBRARY_PATH="$openssl/lib"
+          fi
+          "$RUNNER_TEMP/ruby-build/bin/ruby-build" --verbose "$RUNNER_TEMP/pico/ruby-build/picoruby-$PICORUBY_VERSION" "$HOME/picoruby-$PICORUBY_VERSION"
 
       - name: Save PicoRuby
         if: steps.picoruby.outputs.cache-hit != 'true'
