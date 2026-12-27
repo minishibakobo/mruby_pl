@@ -7,6 +7,6 @@ picoruby:
   ref: 09dbb9d040f47916896aae265a44b62241381e14
 spinel-mrbgem:
   url: https://github.com/minishibakobo/spinel-mrbgem.git
-  ref: de6115f95d03a48ee0c69b3a6cbedec9fdd9f527
+  ref: 1ec4bef1aa93e71b763a8834e0234145152039c6
 spinel:
   url: https://github.com/matz/spinel.git
