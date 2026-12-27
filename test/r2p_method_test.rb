@@ -3,6 +3,7 @@ require_relative "r2p/helper"
 # T4: top-level defs and calls.
 class R2PMethodTest < Minitest::Test
   include R2PAssertions
+  parallelize_me!
 
   def test_arguments_and_the_last_value_is_returned
     assert_same_as_ruby(<<~RUBY)

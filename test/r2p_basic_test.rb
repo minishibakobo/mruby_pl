@@ -3,6 +3,7 @@ require_relative "r2p/helper"
 # T1/T2: output, variables, arithmetic, interpolation and the type check.
 class R2PBasicTest < Minitest::Test
   include R2PAssertions
+  parallelize_me!
 
   def test_puts_and_print
     assert_same_as_ruby('puts "hi"')

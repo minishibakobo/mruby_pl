@@ -1,5 +1,6 @@
-# Run with picorake (https://github.com/bash0C7/picorake), not CRuby's rake.
-# Only task / file / namespace / desc / sh (argv form) / ENV are used.
+# Runs with picorake (https://github.com/minishibakobo/picorake) and with rake.
+
+require "etc"
 
 ROOT = Dir.pwd
 # picoruby, spinel and spinel-mrbgem live in vendor/ (git ignores it) at the
@@ -7,8 +8,12 @@ ROOT = Dir.pwd
 PICORUBY_DIR = "#{ROOT}/vendor/picoruby"
 MRUBY_SRC = "#{PICORUBY_DIR}/mrbgems/picoruby-mruby/lib/mruby"
 
-desc "Run the tests (CRuby minitest, plus host mruby through child processes)"
-task default: :test
+task default: %w[lint test]
+
+desc "Check the code that CRuby runs with RuboCop's Lint"
+task :lint do
+  sh "bundle", "exec", "rubocop"
+end
 
 desc "Bring vendor/ (picoruby, spinel-mrbgem, spinel) to the commits in vendor.yml"
 task :vendor do
@@ -21,14 +26,13 @@ task test: "mruby:build" do
 end
 
 namespace :mruby do
-  # mruby's own build is a CRuby rake build; picorake only starts it. The
-  # bundler variables are dropped so it does not load this project's Gemfile.
+  # mruby's own build runs with CRuby's rake. The Gemfile gives it tsort,
+  # which it requires and Ruby 4.1 has as a gem only.
   desc "Build host mruby with mruby-ppism into build/mruby"
   task build: "vendor" do
-    sh "env", "-u", "BUNDLE_GEMFILE", "-u", "RUBYOPT", "-u", "BUNDLE_BIN_PATH",
-       "MRUBY_CONFIG=#{ROOT}/build_config/host.rb",
-       "MRUBY_BUILD_DIR=#{ROOT}/build/mruby",
-       "rake", "-j8", chdir: MRUBY_SRC
+    sh({ "BUNDLE_GEMFILE" => "#{ROOT}/Gemfile", "MRUBY_CONFIG" => "#{ROOT}/build_config/host.rb",
+         "MRUBY_BUILD_DIR" => "#{ROOT}/build/mruby" },
+       "bundle", "exec", "rake", "-j#{Etc.nprocessors}", chdir: MRUBY_SRC)
   end
 end
 
@@ -94,9 +98,7 @@ namespace :r2p do
   task :check do
     sh "bundle", "exec", "ruby", "tools/r2p.rb", "--check", R2P_RB
   end
-end
 
-namespace :r2p do
   desc "Convert every source of the r2p tests on host mruby too, and compare with CRuby's Perl"
   task mruby_parity: "mruby:build" do
     sh "bundle", "exec", "ruby", "tools/r2p_mruby_parity.rb"

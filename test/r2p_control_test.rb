@@ -3,6 +3,7 @@ require_relative "r2p/helper"
 # T3: conditions, Ruby's truth and loops.
 class R2PControlTest < Minitest::Test
   include R2PAssertions
+  parallelize_me!
 
   def test_comparisons_of_numbers_and_strings
     assert_same_as_ruby('puts 1 < 2, 2 <= 1, 3 == 3, 3 != 3, 1.5 > 1, 1 <=> 2')

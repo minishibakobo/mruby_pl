@@ -638,8 +638,6 @@ module Ppism
 
       def op_assign(node, var = pvar(node.name))
         op = node.binary_operator
-        cur = Type::NONE
-        rt = type(node.value)
         lt = type(node)
         rhs = expr(node.value)
         if Type.stringy?(lt)
@@ -767,11 +765,11 @@ module Ppism
         if name == :!
           return Exp.new("!#{paren(cond(recv), UNARY)}", UNARY)
         end
-        return block_value_call(node, rt) if node.block.is_a?(Prism::BlockNode)
+        return block_value_call(node) if node.block.is_a?(Prism::BlockNode)
         return inspect_of(rt, expr(recv), node) if name == :inspect
         return array_call(node, rt, as) if Type.array?(rt)
         return hash_call(node, rt, as) if Type.hash?(rt)
-        return range_call(node, as) if rt == Type::RANGE
+        return range_call(node) if rt == Type::RANGE
         if Type.numeric?(rt) || rt == Type::PL
           return numeric_call(node, rt, as)
         end
@@ -858,7 +856,7 @@ module Ppism
 
       # A value to interpolate into a regex (\Q...\E quotes it); ${\ ...}
       # interpolates an expression that is not a plain variable.
-      def regex_var(e, node)
+      def regex_var(e)
         e.code =~ /\A\$\w+\z/ ? e.code : "${\\ #{paren(e, ATOM)}}"
       end
 
@@ -889,7 +887,7 @@ module Ppism
         when :chomp then subst_r(l, '(?:\r\n|\n|\r)\z', "")
         when :include? then binary(">=", Exp.new("index(#{l.code}, #{paren(r, ASSIGN)})", ATOM), Exp.new("0", ATOM), REL)
         when :start_with?, :end_with?
-          pat = as[0].is_a?(Prism::StringNode) ? regex_quote(as[0].unescaped) : "\\Q" + regex_var(r, node) + "\\E"
+          pat = as[0].is_a?(Prism::StringNode) ? regex_quote(as[0].unescaped) : "\\Q" + regex_var(r) + "\\E"
           pat = name == :start_with? ? "\\A#{pat}" : "#{pat}\\z"
           Exp.new("#{paren(l, UNARY + 1)} =~ /#{pat}/", REL)
         when :split

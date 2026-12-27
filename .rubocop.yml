@@ -1,0 +1,39 @@
+inherit_mode:
+  merge:
+    - Exclude
+
+# lib/ppism/racc_parser.rb is generated. lib/ppism/racc_runtime.rb is a part of racc's own runtime.
+AllCops:
+  DisabledByDefault: true
+  NewCops: disable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.4
+  Exclude:
+    - .bundle/**/*
+    - build/**/*
+    - lib/ppism/racc_parser.rb
+    - lib/ppism/racc_runtime.rb
+
+Lint:
+  Enabled: true
+
+# mruby has no Hash#compare_by_identity.
+Lint/HashCompareByIdentity:
+  Exclude:
+    - lib/ppism/runtime/data.rb
+
+# The tests hold Ruby programs in single quotes.
+Lint/InterpolationCheck:
+  Exclude:
+    - test/*_test.rb
+
+# These methods end with the first match.
+Lint/NonLocalExitFromIterator:
+  Exclude:
+    - lib/ppism/emitter.rb
+    - lib/ppism/lexer.rb
+
+# The name of the parameter is one that the program it holds does not use.
+Lint/UnderscorePrefixedVariableName:
+  Exclude:
+    - lib/ppism/ruby_to_perl/sandbox.rb

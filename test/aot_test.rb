@@ -121,7 +121,7 @@ class AotKernelCliTest < Minitest::Test
     Dir.mktmpdir do |dir|
       _, status = Open3.capture2e("ruby", File.expand_path("../tools/aot.rb", __dir__), "kernel", pl, dir)
       assert status.success?
-      assert_equal [Aot.kernel(File.read(pl), "fib_pl")], Dir[File.join(dir, "*")].map { File.read(_1) }
+      assert_equal([Aot.kernel(File.read(pl), "fib_pl")], Dir[File.join(dir, "*")].map { File.read(_1) })
       assert_equal "FibPl", Aot.kernel_module("fib_pl")
     end
   end
@@ -135,7 +135,6 @@ class AotSpinelMrbgemTest < Minitest::Test
   def test_spinel_mrbgem_makes_a_gem_of_the_kernel
     cli = File.join(VENDOR, "spinel-mrbgem", "spinel-mrbgem.rb")
     spinel = File.join(VENDOR, "spinel", "bin", "spinel")
-    skip "run picorake vendor first" unless File.exist?(cli) && File.executable?(spinel)
     pl = File.expand_path("fixtures/fib.pl", __dir__)
     Dir.mktmpdir do |dir|
       _, status = Open3.capture2e("ruby", File.expand_path("../tools/aot.rb", __dir__), "kernel", pl, dir)

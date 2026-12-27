@@ -3,6 +3,7 @@ require_relative "r2p/helper"
 # T6: ranges and counted loops.
 class R2PRangeTest < Minitest::Test
   include R2PAssertions
+  parallelize_me!
 
   def test_range_each
     assert_same_as_ruby('(1..3).each { |i| puts i }; (1...3).each { |i| puts "x#{i}" }; n = 4; (2..n).each { |i| print i }; puts')

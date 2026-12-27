@@ -3,6 +3,7 @@ require_relative "r2p/helper"
 # T7: hashes keep Ruby's insertion order.
 class R2PHashTest < Minitest::Test
   include R2PAssertions
+  parallelize_me!
 
   def test_insertion_order_survives
     assert_same_as_ruby(<<~RUBY)

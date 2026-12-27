@@ -25,7 +25,7 @@ conf.gem gemdir: "/path/to/mruby_pl/mruby-ppism"
 - Racc のランタイムが `catch` / `throw` を使うので、`mruby-catch` に依存する（`mrbgem.rake` が `add_dependency` している）。
 
 組み込み例は、リポジトリの `build_config/`（テスト用のホストの mruby。picoruby と同じく bigint なし）と、
-[R2P2-darwin](https://github.com/bash0C7/R2P2-darwin) の `build_config/r2p2-picoruby-ios-repl-*.rb`（iOS の REPL）。
+[R2P2-darwin](https://github.com/minishibakobo/R2P2-darwin) の `build_config/r2p2-picoruby-ios-repl-*.rb`（iOS の REPL）。
 
 ## 使い方
 
